@@ -2,7 +2,7 @@
 
 Des skills pour assistants IA, classés par usage. Ouvrir le `SKILL.md` depuis une catégorie, ou télécharger le dépôt pour récupérer les dossiers et leurs ressources. Les entrées ci-dessous pointent vers des fichiers **dans ce dépôt**.
 
-**200 skills disponibles**, sous leurs licences d’origine. Un skill peut apparaître dans plusieurs domaines.
+**204 skills disponibles**, sous leurs licences d’origine. Un skill peut apparaître dans plusieurs domaines.
 
 - [Architecture](./architecture-metier/README.md)
 - [Design et interfaces](./design-ui/README.md)

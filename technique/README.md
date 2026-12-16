@@ -88,3 +88,7 @@
 | [wrap-up](./wrap-up/SKILL.md) | Apache-2.0 |
 | [typesafe-ai](./typesafe-ai/SKILL.md) | MIT |
 | [launch-your-agent](./launch-your-agent/SKILL.md) | Apache-2.0 |
+| [blender-camera-framing](./blender-camera-framing/SKILL.md) | MIT |
+| [blender-compositing](./blender-compositing/SKILL.md) | MIT |
+| [blender-core](./blender-core/SKILL.md) | MIT |
+| [blender-gaussian-splats](./blender-gaussian-splats/SKILL.md) | MIT |
