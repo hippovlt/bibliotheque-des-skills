@@ -62,3 +62,6 @@
 | [remotion-saas](./remotion-saas/SKILL.md) | MIT |
 | [remotion-studio](./remotion-studio/SKILL.md) | MIT |
 | [remotion-upgrade](./remotion-upgrade/SKILL.md) | MIT |
+| [remotion-best-practices](./remotion-best-practices/SKILL.md) | MIT |
+| [remotion-maps](./remotion-maps/SKILL.md) | MIT |
+| [remotion-markup](./remotion-markup/SKILL.md) | MIT |
