@@ -71,3 +71,7 @@
 | [remotion-to-hyperframes](./remotion-to-hyperframes/SKILL.md) | Apache-2.0 |
 | [reverse-any-video](./reverse-any-video/SKILL.md) | Apache-2.0 |
 | [hyperframes](./hyperframes/SKILL.md) | Apache-2.0 |
+| [analyze-editing-inspiration](./analyze-editing-inspiration/SKILL.md) | Non indiquée par la source |
+| [animations-html](./animations-html/SKILL.md) | Non indiquée par la source |
+| [zooms-progressifs](./zooms-progressifs/SKILL.md) | Non indiquée par la source |
+| [zooms-secs](./zooms-secs/SKILL.md) | Non indiquée par la source |
