@@ -51,3 +51,4 @@
 | [scriptwriting-gates](./scriptwriting-gates/SKILL.md) | MIT |
 | [hyperframes-registry](./hyperframes-registry/SKILL.md) | Apache-2.0 |
 | [style-sampling](./style-sampling/SKILL.md) | Apache-2.0 |
+| [cut](./cut/SKILL.md) | MIT |

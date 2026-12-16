@@ -85,3 +85,6 @@
 | [scenario-maya-lighting-rendering](./scenario-maya-lighting-rendering/SKILL.md) | MIT |
 | [scenario-workflow-authoring](./scenario-workflow-authoring/SKILL.md) | MIT |
 | [scenario-zbrush-retopology-export](./scenario-zbrush-retopology-export/SKILL.md) | MIT |
+| [wrap-up](./wrap-up/SKILL.md) | Apache-2.0 |
+| [typesafe-ai](./typesafe-ai/SKILL.md) | MIT |
+| [launch-your-agent](./launch-your-agent/SKILL.md) | Apache-2.0 |
