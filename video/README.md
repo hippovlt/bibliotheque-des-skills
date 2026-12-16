@@ -33,3 +33,12 @@
 | [scenario-motion-loops](./scenario-motion-loops/SKILL.md) | MIT |
 | [scenario-seedance-music-video](./scenario-seedance-music-video/SKILL.md) | MIT |
 | [scenario-video-color-grade](./scenario-video-color-grade/SKILL.md) | MIT |
+| [broll](./broll/SKILL.md) | MIT |
+| [clips](./clips/SKILL.md) | MIT |
+| [codex-images](./codex-images/SKILL.md) | MIT |
+| [editing](./editing/SKILL.md) | MIT |
+| [short-translate](./short-translate/SKILL.md) | MIT |
+| [studio-script](./studio-script/SKILL.md) | MIT |
+| [studio-setup](./studio-setup/SKILL.md) | MIT |
+| [vox](./vox/SKILL.md) | MIT |
+| [slideshow](./slideshow/SKILL.md) | Apache-2.0 |
