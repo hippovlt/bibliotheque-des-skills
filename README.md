@@ -1,10 +1,8 @@
 # Bibliothèque de skills
 
-Une bibliothèque de skills pour assistants IA, classée par usage. Un skill est une procédure réutilisable, souvent fournie dans un fichier `SKILL.md` et accompagnée d’exemples ou de références.
+Des skills pour assistants IA, classés par usage. Ouvrir le `SKILL.md` depuis une catégorie, ou télécharger le dépôt pour récupérer les dossiers et leurs ressources. Les entrées ci-dessous pointent vers des fichiers **dans ce dépôt**.
 
-**Premier lot : 236 entrées distinctes** (skills et packs), dont **7 skills consultables directement ici**. Une même entrée peut apparaître dans plusieurs domaines. Le reste renvoie à la source ; une référence n’est ni une copie ni une validation ou une recommandation d’installation.
-
-## Domaines
+**15 skills disponibles**, sous leurs licences d’origine. Un skill peut apparaître dans plusieurs domaines.
 
 - [Architecture](./architecture-metier/README.md)
 - [Design et interfaces](./design-ui/README.md)
@@ -17,8 +15,6 @@ Une bibliothèque de skills pour assistants IA, classée par usage. Un skill est
 - [Vente et prospection](./vente-prospection/README.md)
 - [Vidéo et motion](./video/README.md)
 
-## Licences et installation
+## Licences
 
-Les fichiers redistribués conservent leur licence et les crédits d’origine. Les liens externes ne donnent aucun droit de republication. Avant d’installer un skill externe, lire ses fichiers et vérifier ses dépendances et les accès qu’il demande. Rien n’est installé automatiquement par ce dépôt.
-
-Les créations Archi IA arriveront dans un second lot après retrait des exemples, paramètres et dépendances internes.
+Consulter le fichier `LICENSE` qui accompagne chaque dossier. Les liens vers les auteurs sont conservés dans les attributions. Les skills sont fournis sans installation ni exécution automatique.

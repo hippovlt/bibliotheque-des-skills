@@ -1,5 +1,5 @@
 # SEO et GEO
 
-[Retour au catalogue](../README.md)
+[Retour à la bibliothèque](../README.md)
 
-Pas encore de fiche dans cette catégorie.
+Aucun dossier publié dans ce domaine pour le moment.

@@ -1,69 +1,9 @@
 # Design et interfaces
 
-[Retour au catalogue](../README.md)
+[Retour à la bibliothèque](../README.md)
 
-| Skill ou pack | Format | Source |
-| --- | --- | --- |
-| `anatomy` | Source externe | [Ouvrir](https://github.com/wheresryan22/anatomy) |
-| `blender-signage-workflow` | Source externe | [Ouvrir](https://github.com/ifBars/blender-agent-studio) |
-| `codex-images` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
-| `hyperframes-skills` | Source externe | [Ouvrir](https://github.com/heygen-com/hyperframes) |
-| `landing-page-master` | Source externe | [Ouvrir](https://github.com/Liamrjohnston/landing-page-master-skill) |
-| `lemo-opuscar` | Source externe | [Ouvrir](https://github.com/lemomo-ai/lemo-opuscar) |
-| `motion-graphics` | Source externe | [Ouvrir](https://github.com/Liamrjohnston/remotion-motion-graphics-skill) |
-| `remotion-skills` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `scenario` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-3d` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-3d-worlds` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-asset-analysis` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-blender-lighting-rendering` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-brand-kit` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-chatgpt-pet-create` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-chatgpt-pet-update` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-comic-creator` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-consistency` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-formats` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-game-assets` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-gemini-image` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-gpt-image` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-grok-imagine-image` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-identity-library` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-ideogram` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-image` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-image-editing` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-inspiration` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-kinetic-film` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-kinetic-music-video` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-labs-skills-design-ui` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-labs-skills-technique` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-luma-image` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-mai-image` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-meshy` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-model-comparison` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-model-training` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-moderation` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-motion-loops` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-multi-reference` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-orbit-views` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-patina-retexture` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-product-shots` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-quality-gate` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-refine-loop` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-reve` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-rodin` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-seedream` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-side-view-game-kit` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-skyboxes` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-sparc3d` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-sprite-animation` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-storyboards` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-text-overlay` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-textures` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-thumbnails` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-video-color-grade` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-video-to-motion` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-walkable-room` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-workflow-authoring` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-workflows` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `simple-deck` | Source externe | [Ouvrir](https://github.com/nexu-io/open-design/tree/main/design-templates/simple-deck) |
-| `vox` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
+| Skill dans ce dépôt | Licence |
+| --- | --- |
+| [blender-signage-workflow](../architecture-metier/blender-signage-workflow/SKILL.md) | MIT |
+| [landing-page-master](../marketing-contenu/landing-page-master/SKILL.md) | MIT |
+| [simple-deck](../documents/simple-deck/SKILL.md) | Apache-2.0 |

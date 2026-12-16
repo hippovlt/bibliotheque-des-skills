@@ -1,107 +1,12 @@
 # Vidéo et motion
 
-[Retour au catalogue](../README.md)
+[Retour à la bibliothèque](../README.md)
 
-| Skill ou pack | Format | Source |
-| --- | --- | --- |
-| `ai-studio-skills-gratuits` | Source externe | [Ouvrir](https://github.com/AISTUDIOOSS/ai-studio-skills-gratuits) |
-| `anatomy` | Source externe | [Ouvrir](https://github.com/wheresryan22/anatomy) |
-| `blender-animation-workflow` | Source externe | [Ouvrir](https://github.com/ifBars/blender-agent-studio) |
-| `blender-rendering` | Source externe | [Ouvrir](https://github.com/EL4CTEO/blender-skills) |
-| `blender-rendering-workflow` | Source externe | [Ouvrir](https://github.com/ifBars/blender-agent-studio) |
-| `blender-simulation-workflow` | Source externe | [Ouvrir](https://github.com/ifBars/blender-agent-studio) |
-| `blender-video-editing` | Source externe | [Ouvrir](https://github.com/EL4CTEO/blender-skills) |
-| `broll` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
-| `clips` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
-| `codex-images` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
-| `cut` | Source externe | [Ouvrir](https://github.com/Liamrjohnston/ai-video-editor-v2) |
-| `editing` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
-| `figma` | Source externe | [Ouvrir](https://github.com/heygen-com/hyperframes) |
-| `four-failures-check` | [Copie MIT](./four-failures-check/SKILL.md) | [Ouvrir](https://github.com/Liamrjohnston/hook-master-skill/tree/main/four-failures-check) |
-| `hook-formats` | [Copie MIT](./hook-formats/SKILL.md) | [Ouvrir](https://github.com/Liamrjohnston/hook-master-skill/tree/main/hook-formats) |
-| `hook-master` | Source externe | [Ouvrir](https://github.com/Liamrjohnston/hook-master-skill) |
-| `hyperframes` | Source externe | [Ouvrir](https://github.com/heygen-com/hyperframes) |
-| `hyperframes-cli` | Source externe | [Ouvrir](https://github.com/heygen-com/hyperframes) |
-| `hyperframes-registry` | Source externe | [Ouvrir](https://github.com/heygen-com/hyperframes) |
-| `hyperframes-skills` | Source externe | [Ouvrir](https://github.com/heygen-com/hyperframes) |
-| `insta-audit` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
-| `lemo-opuscar` | Source externe | [Ouvrir](https://github.com/lemomo-ai/lemo-opuscar) |
-| `lock-in` | Source externe | [Ouvrir](https://github.com/Liamrjohnston/hook-master-skill) |
-| `media-use` | Source externe | [Ouvrir](https://github.com/heygen-com/hyperframes) |
-| `motion-graphics` | Source externe | [Ouvrir](https://github.com/Liamrjohnston/remotion-motion-graphics-skill) |
-| `openmontage` | Source externe | [Ouvrir](https://github.com/OpenMontageInc/OpenMontage) |
-| `outliers` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
-| `publish-melvynx` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
-| `remotion-best-practices` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `remotion-captions` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `remotion-create` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `remotion-docs` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `remotion-interactivity` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `remotion-license` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `remotion-maps` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `remotion-markup` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `remotion-multimedia` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `remotion-render` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `remotion-saas` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `remotion-skills` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `remotion-studio` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `remotion-to-hyperframes` | Source externe | [Ouvrir](https://github.com/heygen-com/hyperframes) |
-| `remotion-upgrade` | Source externe | [Ouvrir](https://github.com/remotion-dev/skills) |
-| `reverse-any-video` | Source externe | [Ouvrir](https://github.com/heygen-com/hyperframes) |
-| `scenario` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-ace-step` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-ad-variants` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-audio` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-blender-2d-animation` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-blender-animation` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-blender-blockout` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-blender-grease-pencil` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-blender-previs-storyboard` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-caption-studio` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-elevenlabs` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-fan-cam` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-formats` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-game-ua-ads` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-gemini-omni` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-grok-imagine-video` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-kinetic-film` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-kinetic-music-video` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-kling` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-labs-skills-technique` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-labs-skills-video` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-luma-video` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-minimax-music` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-minimax-video` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-motion-loops` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-reel-recast` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-runway` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-seedance` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-seedance-drafts` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-seedance-music-video` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-seedance-storyboard` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-sonilo` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-storyboards` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-text-overlay` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-thumbnails` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-ugc` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-veo` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-video` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-video-ads` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-video-assembly` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-video-color-grade` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-video-editing` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-video-to-motion` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-vidu` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scenario-wan` | Source externe | [Ouvrir](https://github.com/scenario-labs/skills) |
-| `scriptwriting-gates` | Source externe | [Ouvrir](https://github.com/Liamrjohnston/scriptwriting-gates) |
-| `short-editing` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
-| `short-translate` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
-| `slideshow` | Source externe | [Ouvrir](https://github.com/heygen-com/hyperframes) |
-| `steal` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
-| `studio-script` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
-| `studio-setup` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
-| `style-sampling` | Source externe | [Ouvrir](https://github.com/heygen-com/hyperframes) |
-| `video-agent-skills` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
-| `viewer-panel` | [Copie MIT](./viewer-panel/SKILL.md) | [Ouvrir](https://github.com/Liamrjohnston/hook-master-skill/tree/main/viewer-panel) |
-| `visual-match` | [Copie MIT](./visual-match/SKILL.md) | [Ouvrir](https://github.com/Liamrjohnston/hook-master-skill/tree/main/visual-match) |
-| `vox` | Source externe | [Ouvrir](https://github.com/Melvynx/video-agent-skills) |
+| Skill dans ce dépôt | Licence |
+| --- | --- |
+| [blender-simulation-workflow](../architecture-metier/blender-simulation-workflow/SKILL.md) | MIT |
+| [four-failures-check](./four-failures-check/SKILL.md) | MIT |
+| [hook-formats](./hook-formats/SKILL.md) | MIT |
+| [lock-in](./lock-in/SKILL.md) | MIT |
+| [viewer-panel](./viewer-panel/SKILL.md) | MIT |
+| [visual-match](./visual-match/SKILL.md) | MIT |
