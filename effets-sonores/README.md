@@ -8,3 +8,4 @@
 | [scenario-audio](./scenario-audio/SKILL.md) | MIT |
 | [scenario-minimax-music](./scenario-minimax-music/SKILL.md) | MIT |
 | [scenario-sonilo](./scenario-sonilo/SKILL.md) | MIT |
+| [scenario-elevenlabs](./scenario-elevenlabs/SKILL.md) | MIT |

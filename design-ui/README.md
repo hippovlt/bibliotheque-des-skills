@@ -26,3 +26,5 @@
 | [scenario-refine-loop](./scenario-refine-loop/SKILL.md) | MIT |
 | [scenario-reve](./scenario-reve/SKILL.md) | MIT |
 | [scenario-seedream](./scenario-seedream/SKILL.md) | MIT |
+| [scenario-consistency](./scenario-consistency/SKILL.md) | MIT |
+| [scenario-gemini-omni](./scenario-gemini-omni/SKILL.md) | MIT |

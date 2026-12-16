@@ -21,3 +21,12 @@
 | [scenario-video-editing](./scenario-video-editing/SKILL.md) | MIT |
 | [scenario-vidu](./scenario-vidu/SKILL.md) | MIT |
 | [scenario-wan](./scenario-wan/SKILL.md) | MIT |
+| [blender-video-editing](./blender-video-editing/SKILL.md) | MIT |
+| [scenario-kling](./scenario-kling/SKILL.md) | MIT |
+| [scenario-minimax-video](./scenario-minimax-video/SKILL.md) | MIT |
+| [scenario-reel-recast](./scenario-reel-recast/SKILL.md) | MIT |
+| [scenario-seedance](./scenario-seedance/SKILL.md) | MIT |
+| [scenario-seedance-drafts](./scenario-seedance-drafts/SKILL.md) | MIT |
+| [scenario-seedance-storyboard](./scenario-seedance-storyboard/SKILL.md) | MIT |
+| [scenario-video-ads](./scenario-video-ads/SKILL.md) | MIT |
+| [scenario-video-to-motion](./scenario-video-to-motion/SKILL.md) | MIT |
