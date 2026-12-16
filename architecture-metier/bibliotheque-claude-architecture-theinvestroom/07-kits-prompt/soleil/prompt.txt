@@ -1,0 +1,8 @@
+Voici mon adresse, 40 rue Notre-Dame à Bordeaux, et mon plan masse : plan-masse.png. Fais tourner le soleil sur mon projet, heure par heure. Un seul fichier soleil.html, avec Three.js chargé depuis un CDN, que j'ouvre dans mon navigateur.
+- Les bâtiments voisins viennent des données ouvertes de l'IGN : lance python outils/donnees_site.py "40 rue Notre-Dame, 33000 Bordeaux" --largeur 400 et garde les bâtiments à moins de 150 m, avec leur vraie hauteur.
+- Pose mon projet d'après le plan masse : emprise, orientation et hauteur, à la place de ce qu'il remplace.
+- Calcule vraiment la position du soleil (algorithme du NOAA, latitude et longitude de l'adresse, heure légale de Paris) le 21 juin et le 21 décembre, du lever au coucher.
+- Le soleil défile tout seul, heure par heure, d'abord le 21 juin puis le 21 décembre, en boucle, avec les ombres portées sur les bâtiments et le sol. Affiche la date, l'heure, la hauteur et l'azimut du soleil.
+- Calcule les heures de soleil direct de chaque façade de mon projet à ces deux dates, en tenant compte des ombres des voisins, et affiche-les à l'écran.
+- Vue 3D en orbite lente, bâtiments voisins blancs, mon projet en couleur, sol clair.
+Termine en me disant ce que tu as calculé, la hauteur du soleil à midi le 21 juin pour que je la vérifie, et ce que tu as supposé.

@@ -1,0 +1,9 @@
+Kit Photoshop x Claude Code (the.invest.room, 11/11/2026)
+
+1. Ouvre Photoshop (2021 ou plus récent).
+2. Mets ta photo dans ce dossier, puis ouvre Claude Code ici.
+3. Tape /efface maison.jpg le minibus garé à gauche, puis /detoure, /ciel, /soir, /cartouche TITRE | sous-titre, /formats.
+   La première fois, Claude demande l'autorisation d'envoyer la commande à Photoshop : accepte.
+Rien à installer : chaque commande envoie à Photoshop un script lisible (scripts-photoshop/*.jsx).
+Testé sous Windows (Photoshop 2026). Sur Mac : même chose par AppleScript, pas encore essayé.
+Le dossier exemples/ contient nos sorties pour comparer.

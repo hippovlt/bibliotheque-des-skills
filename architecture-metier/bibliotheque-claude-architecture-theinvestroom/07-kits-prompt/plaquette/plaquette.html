@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Médiathèque d'angle — PFE 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+
+  :root {
+    --accent: #B07A45;   /* ambre des fenêtres éclairées (vue de nuit) */
+    --ink: #2B2B2B;
+    --muted: #8A8A8A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #E9E9E7;
+    font-family: 'Jost', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    margin: 10mm auto;
+    background: #fff;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+  }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+
+  @media print {
+    html, body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+  }
+  @media screen {
+    .page { box-shadow: 0 1mm 4mm rgba(0,0,0,.12); }
+  }
+
+  /* --- éléments communs --- */
+  .abs { position: absolute; }
+
+  .photo { position: absolute; overflow: hidden; }
+  .photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .head { position: absolute; left: 20mm; top: 20mm; }
+  .head .num {
+    font-size: 8pt;
+    font-weight: 400;
+    letter-spacing: .25em;
+    color: var(--accent);
+  }
+  .head h2 {
+    margin-top: 2mm;
+    font-size: 22pt;
+    font-weight: 200;
+    letter-spacing: .01em;
+    line-height: 1.1;
+  }
+
+  .caption {
+    position: absolute;
+    font-size: 8pt;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .caption b {
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: .04em;
+  }
+
+  .foot {
+    position: absolute;
+    left: 20mm;
+    right: 20mm;
+    bottom: 12mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .foot .pn { color: var(--accent); font-weight: 400; }
+
+  .rule {
+    position: absolute;
+    height: 0;
+    border-top: .3mm solid var(--accent);
+  }
+
+  /* --- couverture --- */
+  .cover .kicker {
+    position: absolute;
+    left: 20mm; top: 20mm;
+    font-size: 7.5pt;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .cover h1 {
+    position: absolute;
+    left: 20mm; top: 236mm;
+    font-size: 34pt;
+    font-weight: 200;
+    letter-spacing: .005em;
+    line-height: 1;
+  }
+  .cover .sub {
+    position: absolute;
+    left: 20mm; top: 254mm;
+    font-size: 9pt;
+    letter-spacing: .06em;
+    color: var(--ink);
+  }
+
+  /* --- matières (axonométrie) --- */
+  .legend {
+    position: absolute;
+    left: 20mm; right: 20mm; top: 226mm;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 8mm;
+  }
+  .legend div { border-top: .3mm solid var(--accent); padding-top: 3mm; }
+  .legend .k {
+    display: block;
+    font-size: 7pt;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .legend .v {
+    display: block;
+    margin-top: 1.5mm;
+    font-size: 11pt;
+    font-weight: 200;
+  }
+
+  /* --- planche --- */
+  .board {
+    position: absolute;
+    left: 20mm; top: 56mm;
+    width: 170mm;
+    display: grid;
+    grid-template-columns: repeat(3, 54mm);
+    column-gap: 4mm;
+    row-gap: 10mm;
+  }
+  .board figure .photo { position: relative; width: 54mm; height: 61mm; }
+  .board figcaption {
+    margin-top: 2.5mm;
+    font-size: 7pt;
+    letter-spacing: .08em;
+    display: flex;
+    justify-content: space-between;
+  }
+  .board figcaption span { color: var(--accent); font-weight: 400; letter-spacing: .2em; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1 · COUVERTURE ============ -->
+<section class="page cover">
+  <div class="kicker">Projet de fin d'études — 2026</div>
+
+  <div class="photo" style="left:20mm; top:32mm; width:170mm; height:191mm;">
+    <img src="image-6.jpg" alt="Vue de nuit de la médiathèque, arcades éclairées">
+  </div>
+
+  <h1>Médiathèque d'angle</h1>
+  <div class="sub">Médiathèque de quartier · 640 m² · deux niveaux et un attique</div>
+
+  <div class="foot"><span>Médiathèque d'angle</span><span class="pn">01 / 06</span></div>
+</section>
+
+<!-- ============ 2 · LE SITE ============ -->
+<section class="page">
+  <div class="head"><div class="num">02</div><h2>L'angle</h2></div>
+
+  <div class="photo" style="left:30mm; top:50mm; width:150mm; height:169mm;">
+    <img src="image-2.jpg" alt="Vue aérienne du bâtiment à l'angle de deux rues">
+  </div>
+
+  <div class="rule" style="left:30mm; top:227mm; width:10mm;"></div>
+  <p class="caption" style="left:30mm; top:231mm; width:110mm;">
+    <b>Vue aérienne.</b> Le bâtiment tient l'angle de deux rues,<br>
+    entre jardins et maisons de pierre.
+  </p>
+
+  <div class="foot"><span>Médiathèque d'angle</span><span class="pn">02 / 06</span></div>
+</section>
+
+<!-- ============ 3 · MATIÈRES ============ -->
+<section class="page">
+  <div class="head"><div class="num">03</div><h2>Trois matières</h2></div>
+
+  <div class="photo" style="left:37.5mm; top:48mm; width:135mm; height:152mm;">
+    <img src="image-3.jpg" alt="Axonométrie : socle en brique, étage en bois, attique en zinc">
+  </div>
+
+  <p class="caption" style="left:37.5mm; top:205mm; width:135mm;">
+    <b>Axonométrie.</b> Trois volumes empilés, un matériau par niveau.
+  </p>
+
+  <div class="legend">
+    <div><span class="k">Attique</span><span class="v">Zinc à joints debout</span></div>
+    <div><span class="k">Étage</span><span class="v">Bardage bois vertical</span></div>
+    <div><span class="k">Socle</span><span class="v">Brique claire, arcades</span></div>
+  </div>
+
+  <div class="foot"><span>Médiathèque d'angle</span><span class="pn">03 / 06</span></div>
+</section>
+
+<!-- ============ 4 · ESQUISSE & MAQUETTE ============ -->
+<section class="page">
+  <div class="head"><div class="num">04</div><h2>De l'esquisse à la maquette</h2></div>
+
+  <div class="photo" style="left:20mm; top:50mm; width:90mm; height:101mm;">
+    <img src="image-4.jpg" alt="Esquisse au crayon de la médiathèque">
+  </div>
+  <div class="rule" style="left:118mm; top:133mm; width:10mm;"></div>
+  <p class="caption" style="left:118mm; top:137mm; width:72mm;">
+    <b>Esquisse.</b> Les arcades et le porte-à-faux<br>dès le premier trait.
+  </p>
+
+  <div class="photo" style="left:100mm; top:162mm; width:90mm; height:101mm;">
+    <img src="image-5.jpg" alt="Maquette d'étude du projet">
+  </div>
+  <div class="rule" style="left:20mm; top:245mm; width:10mm;"></div>
+  <p class="caption" style="left:20mm; top:249mm; width:72mm;">
+    <b>Maquette d'étude.</b> Brique, bois et zinc<br>éprouvés en volume.
+  </p>
+
+  <div class="foot"><span>Médiathèque d'angle</span><span class="pn">04 / 06</span></div>
+</section>
+
+<!-- ============ 5 · DANS LA RUE ============ -->
+<section class="page">
+  <div class="head"><div class="num">05</div><h2>À hauteur de rue</h2></div>
+
+  <div class="photo" style="left:25mm; top:50mm; width:160mm; height:180mm;">
+    <img src="image-1.jpg" alt="Vue de jour depuis le carrefour">
+  </div>
+
+  <div class="rule" style="left:25mm; top:238mm; width:10mm;"></div>
+  <p class="caption" style="left:25mm; top:242mm; width:120mm;">
+    <b>Vue depuis le carrefour.</b> Le socle en arcades s'ouvre sur les deux rues,<br>
+    l'étage en bois s'avance au-dessus du trottoir.
+  </p>
+
+  <div class="foot"><span>Médiathèque d'angle</span><span class="pn">05 / 06</span></div>
+</section>
+
+<!-- ============ 6 · PLANCHE ============ -->
+<section class="page">
+  <div class="head"><div class="num">06</div><h2>Planche</h2></div>
+
+  <div class="board">
+    <figure>
+      <div class="photo"><img src="image-4.jpg" alt="Esquisse"></div>
+      <figcaption>Esquisse <span>p.04</span></figcaption>
+    </figure>
+    <figure>
+      <div class="photo"><img src="image-5.jpg" alt="Maquette"></div>
+      <figcaption>Maquette <span>p.04</span></figcaption>
+    </figure>
+    <figure>
+      <div class="photo"><img src="image-3.jpg" alt="Axonométrie"></div>
+      <figcaption>Axonométrie <span>p.03</span></figcaption>
+    </figure>
+    <figure>
+      <div class="photo"><img src="image-2.jpg" alt="Vue aérienne"></div>
+      <figcaption>Vue aérienne <span>p.02</span></figcaption>
+    </figure>
+    <figure>
+      <div class="photo"><img src="image-1.jpg" alt="Vue de jour"></div>
+      <figcaption>Vue de jour <span>p.05</span></figcaption>
+    </figure>
+    <figure>
+      <div class="photo"><img src="image-6.jpg" alt="Vue de nuit"></div>
+      <figcaption>Vue de nuit <span>p.01</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="sub abs" style="left:20mm; top:214mm; font-size:8pt; line-height:1.6; letter-spacing:.04em;">
+    Médiathèque de quartier · 640 m² · deux niveaux et un attique<br>
+    Projet de fin d'études — 2026
+  </div>
+
+  <div class="foot"><span>Médiathèque d'angle</span><span class="pn">06 / 06</span></div>
+</section>
+
+</body>
+</html>

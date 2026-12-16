@@ -1,0 +1,22 @@
+Dans ce dossier il y a rendus/ (les images de mon projet) et fiche.txt (ce que je sais du bâtiment).
+Fais-moi le site de vente de cet immeuble, du niveau d'un promoteur haut de gamme.
+
+1. Regarde chaque image une par une et dis en une ligne ce qu'elle montre. Choisis la plus forte pour l'ouverture.
+2. Écris le site dans site/ : un seul index.html (HTML, CSS et JavaScript dans le fichier, sans bibliothèque ;
+   Google Fonts permis) et les images copiées dans site/img/. Pensé d'abord pour le téléphone (390 px de large),
+   propre aussi sur ordinateur.
+3. Le site contient, dans cet ordre :
+   - une ouverture plein écran sur la plus belle vue, avec le nom, une phrase et un bouton « Choisir un logement » ;
+   - un menu en pastilles fixé en haut (Logements, Toit, Rue) qui fait défiler jusqu'à la bonne partie ;
+   - « Logements » : la vue en coupe de l'étage, avec un repère cliquable posé exactement sur chaque numéro de logement
+     que tu lis dans l'image (mesure leur position en % sur l'image). Un clic ouvre la fiche du logement : la photo
+     d'intérieur, son numéro, son étage, et un bouton « Réserver une visite » ;
+   - « Toit » et « Rue » : une grande image chacune avec deux lignes de texte ;
+   - un contact simple (bouton qui ouvre un e-mail).
+4. N'invente aucun chiffre : surface, prix, nombre de logements. S'ils ne sont pas dans fiche.txt, écris « à compléter ».
+5. Ambiance : reprends les couleurs des images (nuit, lumières chaudes). Apparitions douces au défilement, rien de plus.
+6. Vérifie toi-même : ouvre le site avec Chrome sans fenêtre (chrome --headless --screenshot) en 390 × 844 puis en
+   1440 × 900, regarde les captures, et corrige jusqu'à ce que tout soit propre (textes lisibles, repères sur les bons
+   numéros, rien qui déborde). Sur Windows, Chrome est en général dans
+   "C:\Program Files\Google\Chrome\Application\chrome.exe".
+7. Pour finir, dis-moi en 5 lignes ce que tu as fait et ce qui reste à compléter dans fiche.txt.

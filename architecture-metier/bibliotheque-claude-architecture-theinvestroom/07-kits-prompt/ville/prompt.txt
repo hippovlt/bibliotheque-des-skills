@@ -1,0 +1,8 @@
+Dans ce dossier, il y a 5 photos de rue (photo-1.jpg à photo-5.jpg). Joue à GeoGuessr : pour chacune, devine la ville et le pays, sans chercher sur internet.
+
+Pour chaque photo, donne :
+- ta réponse (ville, pays) et ta confiance en pourcentage ;
+- les 3 indices qui t'ont décidé, comme un architecte les lirait (matériaux, forme des immeubles, toits, balcons, mobilier urbain, signalisation, végétation, lumière) ;
+- pour chaque indice, où il se trouve sur la photo : le centre en pourcentage de la largeur et de la hauteur (x, y), pour que je puisse l'entourer.
+
+Écris tout dans un fichier reponses.md, un titre par photo.

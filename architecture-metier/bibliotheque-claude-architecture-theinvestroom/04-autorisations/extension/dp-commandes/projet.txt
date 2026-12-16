@@ -1,0 +1,8 @@
+Mon projet (exemple à remplacer par le tien) : une extension de plain-pied sur ma maison existante.
+
+- Maison existante : de plain-pied, c'est le bâtiment résidentiel de la parcelle dans la BD TOPO (hauteur 4,60 m). Toiture à quatre pans en tuiles mécaniques brunes, enduit beige, menuiseries blanches. L'annexe accolée côté jardin (le petit bâtiment de la BD TOPO) est conservée telle quelle.
+- Extension : accolée à la façade sud de la maison, à partir de l'angle sud-ouest de la maison, 6,00 m le long de la façade × 4,00 m vers la limite sud, soit 24,00 m² d'emprise au sol.
+- Plancher de l'extension au niveau du plancher existant. Toit plat végétalisé, acrotère à 3,20 m au-dessus du terrain naturel.
+- Ouvertures : sur le jardin (ouest), une baie coulissante 3,00 × 2,20 m ; au sud, deux fenêtres 1,20 × 1,20 m ; un lanterneau de 1,00 × 1,00 m sur le toit. Une porte-fenêtre existante de la façade sud devient le passage vers l'extension.
+- Matériaux de l'extension : bardage bois vertical en mélèze naturel, menuiseries aluminium anthracite, couvertine en zinc.
+- Pas d'arbre abattu ; la haie de la limite sud est conservée.

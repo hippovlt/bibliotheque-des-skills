@@ -1,0 +1,11 @@
+Tu es graphiste dans une agence d'architecture. Dans ce dossier, il y a les 6 images de mon projet. Fais-moi une plaquette de présentation de 6 pages A4 portrait, dans un seul fichier plaquette.html que j'imprimerai en PDF depuis le navigateur.
+
+Le projet : une médiathèque de quartier à l'angle de deux rues, 640 m² sur deux niveaux et un attique. Socle en brique claire avec des arcades, étage en bardage bois vertical, attique en zinc. Projet de fin d'études, 2026.
+
+Règles :
+- Regarde chaque image avant de la placer et choisis la bonne page pour chacune.
+- Une page A4 par section (@page A4, saut de page), rien ne déborde.
+- Les images ne sont jamais déformées (object-fit: cover), grandes, avec beaucoup de blanc autour.
+- Une typo sans empattement, fine et élégante, et une seule couleur d'accent prise dans les images.
+- Des titres courts et des légendes de deux lignes au plus, sans texte de remplissage.
+- Page 1 : la couverture. Dernière page : la planche de toutes les images. Numéro de page en bas.

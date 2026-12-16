@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étude de capacité</title>
+<style>
+  :root { --papier:#F3EFE6; --encre:#1E1E1C; --gris:#8C867B; --accent:#C8794A; --bleu:#3D5A80; }
+  html,body { margin:0; height:100%; background:var(--papier); color:var(--encre);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; overflow:hidden; }
+  #scene { position:absolute; inset:0; }
+  .etiq { position:absolute; transform:translate(-50%,-50%); white-space:nowrap; pointer-events:none;
+    font-size:13px; letter-spacing:.02em; color:var(--encre); }
+  .etiq.voie { font-weight:700; text-transform:uppercase; font-size:12px; color:#5d584f; }
+  .etiq.cote { background:rgba(243,239,230,.85); padding:1px 4px; border-radius:3px; }
+  .etiq.regle { font-weight:700; font-size:12px; padding:2px 6px; border-radius:3px; color:#fff; }
+  #panneau { position:absolute; right:0; top:0; bottom:0; width:380px; background:rgba(243,239,230,.96);
+    border-left:1px solid #d8d1c3; overflow:auto; padding:18px 18px 40px; box-sizing:border-box; font-size:14px; }
+  #panneau h1 { font-size:18px; margin:0 0 4px; }
+  #panneau h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--gris); margin:18px 0 8px; }
+  .chiffre { display:flex; justify-content:space-between; border-bottom:1px solid #e2dccf; padding:5px 0; }
+  .chiffre b { font-variant-numeric: tabular-nums; }
+  .regle-l { border:1px solid #e2dccf; border-radius:6px; padding:8px 10px; margin:6px 0; background:#fbf9f4; }
+  .regle-l label { display:flex; gap:8px; align-items:center; font-weight:600; cursor:pointer; }
+  .pastille { width:12px; height:12px; border-radius:3px; flex:none; }
+  .regle-l blockquote { margin:6px 0 0; font-size:12.5px; color:#4b473f; border-left:3px solid #d8d1c3; padding-left:8px; display:none; }
+  .regle-l.ouverte blockquote { display:block; }
+  .regle-l .src { font-size:11.5px; color:var(--gris); margin-top:4px; display:none; }
+  .regle-l.ouverte .src { display:block; }
+  .verif { margin:6px 0; padding-left:10px; border-left:3px solid var(--accent); font-size:13px; }
+  .onglets button { font:inherit; font-size:13px; border:1px solid #cfc7b7; background:#fff; padding:5px 10px; border-radius:20px; cursor:pointer; }
+  .onglets button.actif { background:var(--encre); color:#fff; border-color:var(--encre); }
+  .petit { font-size:12px; color:var(--gris); }
+  @media (max-aspect-ratio: 1/1) { #panneau { top:auto; width:100%; height:42%; border-left:0; border-top:1px solid #d8d1c3; } }
+  /* ---- mode capture 1080 x 1920 ---- */
+  body.capture #panneau { display:none; }
+  #cartouche { display:none; position:absolute; left:64px; right:64px; bottom:70px; }
+  #voile { display:none; position:absolute; left:0; right:0; bottom:0; height:34%;
+    background:linear-gradient(to bottom, rgba(243,239,230,0) 0%, rgba(243,239,230,.92) 22%, #F3EFE6 40%); }
+  body.capture #voile { display:block; }
+  body.capture #cartouche { display:block; }
+  #cartouche .num { font: 600 26px/1 "Courier New", monospace; color:var(--gris); letter-spacing:.1em; }
+  #cartouche .titre { font-size:58px; font-weight:800; line-height:1.05; margin:14px 0 18px; letter-spacing:-.01em; }
+  #cartouche .ligne { display:flex; gap:28px; flex-wrap:wrap; }
+  #cartouche .bloc { border-top:3px solid var(--encre); padding-top:10px; min-width:200px; }
+  #cartouche .bloc .v { font-size:44px; font-weight:800; font-variant-numeric:tabular-nums; }
+  #cartouche .bloc .l { font-size:22px; color:#4b473f; margin-top:4px; }
+  #cartouche .ref { font-size:20px; color:var(--gris); margin-top:22px; }
+  #liste { display:none; position:absolute; left:64px; right:64px; top:120px; }
+  body.capture.etape6 #liste { display:block; }
+  #liste .it { font-size:31px; line-height:1.25; margin:0 0 26px; padding-left:22px; border-left:6px solid var(--accent); }
+  #liste .it span { display:block; font-size:22px; color:#5d584f; margin-top:6px; }
+  #nord { position:absolute; display:none; width:60px; text-align:center; font:700 22px Arial; }
+  body.capture #nord { display:block; right:70px; top:70px; }
+  #echelle { position:absolute; display:none; font: 18px Arial; }
+  body.capture #echelle { display:block; left:64px; top:70px; }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div id="etiquettes"></div>
+<div id="nord"><svg width="40" height="56" viewBox="0 0 40 56"><polygon id="fleche" points="20,2 34,40 20,32 6,40" fill="#1E1E1C"/></svg><div>N</div></div>
+<div id="echelle"></div>
+<div id="liste"></div>
+<div id="voile"></div>
+<div id="cartouche"><div class="num"></div><div class="titre"></div><div class="ligne"></div><div class="ref"></div></div>
+<div id="panneau"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const D = /*__DONNEES__*/null;
+const S = D.site, RG = D.regles, RES = D.res, REP = RES.repere, PAS = RES.pas_m;
+const params = new URLSearchParams(location.hash.slice(1));
+const CAPTURE = params.get('capture');          // '01'..'06' : image fixe 1080x1920
+const T = params.has('t') ? parseFloat(params.get('t')) : null;   // image de la vidéo
+const MODE_IMG = CAPTURE !== null || T !== null;
+if (MODE_IMG) document.body.classList.add('capture');
+
+const fmt = (x, d = 0) => x == null ? '—' : Number(x).toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d });
+const COUL = ['#E07A5F', '#E9B44C', '#81B29A', '#9C89B8', '#5B8E7D', '#D17A9B', '#6C8EAD'];
+
+// ------------------------------------------------------------ repère : u le long de la rue, v vers le fond
+function uv(p) {
+  return [p[0] * REP.eu[0] + p[1] * REP.eu[1] - REP.u0, p[0] * REP.ev[0] + p[1] * REP.ev[1] - REP.v0];
+}
+const V3 = (u, v, h = 0) => new THREE.Vector3(u, h, -v);
+
+// ------------------------------------------------------------ rendu
+const W = MODE_IMG ? 1080 : innerWidth, H = MODE_IMG ? 1920 : innerHeight;
+const rendu = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+rendu.setPixelRatio(MODE_IMG ? 1 : devicePixelRatio);
+rendu.setSize(W, H);
+rendu.setClearColor(0xF3EFE6);
+rendu.shadowMap.enabled = true;
+rendu.shadowMap.type = THREE.PCFSoftShadowMap;
+document.getElementById('scene').appendChild(rendu.domElement);
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d0c0, 1.6));
+const soleil = new THREE.DirectionalLight(0xffffff, 1.6);
+soleil.castShadow = true;
+soleil.shadow.mapSize.set(2048, 2048);
+scene.add(soleil, soleil.target);
+
+const parc = S.parcelle.polygone.map(uv);
+const us = parc.map(p => p[0]), vs = parc.map(p => p[1]);
+const cu = (Math.min(...us) + Math.max(...us)) / 2, cv = (Math.min(...vs) + Math.max(...vs)) / 2;
+const ext = Math.max(Math.max(...us) - Math.min(...us), Math.max(...vs) - Math.min(...vs));
+soleil.position.copy(V3(cu - 30, cv - 45, 60));
+soleil.target.position.copy(V3(cu, cv, 0));
+const sc = soleil.shadow.camera; sc.left = sc.bottom = -ext * 1.5; sc.right = sc.top = ext * 1.5; sc.far = 300;
+
+// sol
+const sol = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.MeshStandardMaterial({ color: 0xF3EFE6, roughness: 1 }));
+sol.rotation.x = -Math.PI / 2; sol.position.set(cu, -0.02, -cv); sol.receiveShadow = true; scene.add(sol);
+
+function forme(pts) {
+  const s = new THREE.Shape();
+  pts.forEach((p, i) => i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1]));
+  return s;
+}
+function surfacePlate(pts, couleur, h, opacite = 1) {
+  const g = new THREE.ShapeGeometry(forme(pts));
+  g.rotateX(-Math.PI / 2);  // (u, v) -> (x, -z)... ShapeGeometry est en (x,y) : y devient -z
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: couleur, transparent: opacite < 1, opacity: opacite, side: THREE.DoubleSide, depthWrite: opacite === 1 }));
+  m.position.y = h; return m;
+}
+function ligne(pts, couleur, h, ferme = true, epais = false) {
+  const p3 = pts.map(p => V3(p[0], p[1], h)); if (ferme) p3.push(p3[0].clone());
+  const g = new THREE.BufferGeometry().setFromPoints(p3);
+  return new THREE.Line(g, new THREE.LineBasicMaterial({ color: couleur }));
+}
+function bande(pts, couleur, h, larg) {   // trait épais = ruban plat
+  const grp = new THREE.Group();
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+    if (L < 0.01) continue;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(L + larg, larg), new THREE.MeshBasicMaterial({ color: couleur }));
+    m.rotation.x = -Math.PI / 2; m.rotation.z = Math.atan2(dy, dx);
+    m.position.copy(V3((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, h)); grp.add(m);
+  }
+  return grp;
+}
+
+// --- contexte : voies, parcelles voisines, bâtiments
+const groupeContexte = new THREE.Group(); scene.add(groupeContexte);
+for (const r of S.routes) {
+  const pts = r.pts.map(uv);
+  groupeContexte.add(bande(pts, 0xE3DDD1, 0.0, r.largeur || 4));
+}
+for (const v of S.voisins) groupeContexte.add(ligne(v.poly.map(uv), 0xC9C1B2, 0.03));
+const matBat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: .9 });
+const matBatExist = new THREE.MeshStandardMaterial({ color: 0xE9E2D6, roughness: .9, transparent: true, opacity: .55 });
+const groupeBatiments = new THREE.Group(); scene.add(groupeBatiments);
+const groupeExistant = new THREE.Group(); scene.add(groupeExistant);
+for (const b of S.batiments) {
+  const pts = b.poly.map(uv); if (pts.length < 3) continue;
+  const h = b.hauteur || 3;
+  const g = new THREE.ExtrudeGeometry(forme(pts), { depth: h, bevelEnabled: false });
+  g.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(g, b.sur_parcelle ? matBatExist : matBat);
+  m.castShadow = !b.sur_parcelle; m.receiveShadow = true;
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: b.sur_parcelle ? 0x9a948a : 0xA8A196 }));
+  (b.sur_parcelle ? groupeExistant : groupeBatiments).add(m, e);
+}
+
+// --- la parcelle
+const groupeParcelle = new THREE.Group(); scene.add(groupeParcelle);
+groupeParcelle.add(surfacePlate(parc, 0xE6DCC8, 0.01));
+groupeParcelle.add(bande([...parc, parc[0]], 0x1E1E1C, 0.06, Math.max(0.18, ext / 160)));
+
+// ------------------------------------------------------------ grille -> boîtes fusionnées
+const NU = REP.nu, NV = REP.nv;
+function champ(valeurs) {               // tableau [nv][nu] (null = hors parcelle)
+  const g = Array.from({ length: NV }, () => new Array(NU).fill(null));
+  RES.cellules.forEach((c, k) => { g[c[1]][c[0]] = valeurs[k]; });
+  return g;
+}
+function rectangles(grille, cle) {      // fusionne les cellules de même valeur en rectangles
+  const vu = Array.from({ length: NV }, () => new Array(NU).fill(false)), out = [];
+  for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) {
+    const k = cle(grille[j][i]); if (k === null || vu[j][i]) continue;
+    let i1 = i; while (i1 + 1 < NU && !vu[j][i1 + 1] && cle(grille[j][i1 + 1]) === k) i1++;
+    let j1 = j, ok = true;
+    while (ok && j1 + 1 < NV) { for (let x = i; x <= i1; x++) if (vu[j1 + 1][x] || cle(grille[j1 + 1][x]) !== k) { ok = false; break; } if (ok) j1++; }
+    for (let y = j; y <= j1; y++) for (let x = i; x <= i1; x++) vu[y][x] = true;
+    out.push({ i0: i, j0: j, i1, j1, k });
+  }
+  return out;
+}
+const boite = (r, h0, h1) => {
+  const w = (r.i1 - r.i0 + 1) * PAS, d = (r.j1 - r.j0 + 1) * PAS, g = new THREE.BoxGeometry(w, Math.max(h1 - h0, 0.001), d);
+  g.translate(r.i0 * PAS + w / 2, h0 + (h1 - h0) / 2, -(r.j0 * PAS + d / 2)); return g;
+};
+// les cellules sont en (u - u0, v - v0) comme uv()
+
+// ------------------------------------------------------------ combinaison des règles (toggles)
+const actives = {}; RES.calques.forEach(c => actives[c.id] = true);
+const regleParId = Object.fromEntries(RG.regles.map(r => [r.id, r]));
+function combiner(strict) {
+  const n = RES.cellules.length, groupes = {};
+  for (const c of RES.calques) { if (!actives[c.id]) continue; (groupes[c.groupe] ||= []).push(c); }
+  const E = new Array(n).fill(Infinity), F = new Array(n).fill(Infinity);
+  for (const g of Object.values(groupes)) {
+    let lst = g; if (strict) { const ind = g.filter(c => regleParId[c.id]?.indicatif); if (ind.length) lst = ind; }
+    for (let k = 0; k < n; k++) {
+      let e = strict ? Infinity : -Infinity, f = strict ? Infinity : -Infinity;
+      for (const c of lst) {
+        const ce = c.E[k] == null ? Infinity : c.E[k], cf = c.F[k] == null ? Infinity : c.F[k];
+        e = strict ? Math.min(e, ce) : Math.max(e, ce); f = strict ? Math.min(f, cf) : Math.max(f, cf);
+      }
+      E[k] = Math.min(E[k], e); F[k] = Math.min(F[k], f);
+    }
+  }
+  return { E, F };
+}
+const HMAX_VIS = Math.max(RES.chiffres.hauteur_egout_max_m || 9, 3);
+
+// --- retraits : une couleur par règle de retrait
+const groupeRetraits = new THREE.Group(); scene.add(groupeRetraits);
+const retraitsParRegle = [];
+function construireRetraits() {
+  groupeRetraits.clear(); retraitsParRegle.length = 0;
+  let ic = 0;
+  for (const c of RES.calques) {
+    const r = regleParId[c.id]; if (!r || !['retrait', 'retrait_au_choix', 'bande_max', 'prospect'].includes(r.type)) continue;
+    // une variante écartée pour le volume indicatif n'est pas dessinée : sinon le volume semble empiéter sur un retrait
+    if (r.groupe && !r.indicatif && RES.calques.some(x => x.groupe === r.groupe && regleParId[x.id]?.indicatif)) continue;
+    const couleur = r.couleur || COUL[ic++ % COUL.length]; r._couleur = couleur;
+    const gr = champ(c.E.map(e => e === -1 ? 1 : null));
+    const geos = rectangles(gr, x => x).map(rc => boite(rc, 0.0, 0.08));
+    if (!geos.length) continue;
+    const m = new THREE.Mesh(mergeGeometries(geos), new THREE.MeshBasicMaterial({ color: couleur, transparent: true, opacity: .55, depthWrite: false }));
+    m.position.y = 0.04 + 0.01 * ic; m.userData.id = c.id; groupeRetraits.add(m); retraitsParRegle.push(m);
+  }
+}
+
+// --- enveloppe maximale (translucide) et zone constructible
+const groupeEnveloppe = new THREE.Group(); scene.add(groupeEnveloppe);
+const groupeZone = new THREE.Group(); scene.add(groupeZone);
+const matEnv = new THREE.MeshStandardMaterial({ color: 0x6F8FB5, transparent: true, opacity: .34, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2, roughness: .6, side: THREE.DoubleSide });
+function construireEnveloppe() {
+  groupeEnveloppe.clear(); groupeZone.clear();
+  const { E } = combiner(false);
+  const gr = champ(E.map(e => (e > 0 ? Math.min(e, 60) : null)));
+  // hauteur de chaque sommet = la plus haute des cellules voisines (évite les crans dus à la grille ; écart d'une cellule au plus)
+  const hs = Array.from({ length: NV + 1 }, () => new Array(NU + 1).fill(null));
+  for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) {
+    let m = null;
+    for (const [a, b] of [[i - 1, j - 1], [i, j - 1], [i - 1, j], [i, j]]) {
+      if (a < 0 || b < 0 || a >= NU || b >= NV) continue; const h = gr[b][a]; if (h == null) continue; m = m == null ? h : Math.max(m, h);
+    }
+    hs[j][i] = m;
+  }
+  const pos = [], P = (i, j, h) => { pos.push(i * PAS, h, -j * PAS); };
+  const quad = (a, b, c, d) => { pos.push(...a, ...b, ...c, ...a, ...c, ...d); };
+  const pt = (i, j, h) => [i * PAS, h, -j * PAS];
+  for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) {
+    if (gr[j][i] == null) continue;
+    quad(pt(i, j, hs[j][i]), pt(i + 1, j, hs[j][i + 1]), pt(i + 1, j + 1, hs[j + 1][i + 1]), pt(i, j + 1, hs[j + 1][i]));
+    // murs verticaux là où la cellule voisine n'est pas constructible
+    const vide = (a, b) => a < 0 || b < 0 || a >= NU || b >= NV || gr[b][a] == null;
+    if (vide(i, j - 1)) quad(pt(i, j, 0), pt(i + 1, j, 0), pt(i + 1, j, hs[j][i + 1]), pt(i, j, hs[j][i]));
+    if (vide(i, j + 1)) quad(pt(i + 1, j + 1, 0), pt(i, j + 1, 0), pt(i, j + 1, hs[j + 1][i]), pt(i + 1, j + 1, hs[j + 1][i + 1]));
+    if (vide(i - 1, j)) quad(pt(i, j + 1, 0), pt(i, j, 0), pt(i, j, hs[j][i]), pt(i, j + 1, hs[j + 1][i]));
+    if (vide(i + 1, j)) quad(pt(i + 1, j, 0), pt(i + 1, j + 1, 0), pt(i + 1, j + 1, hs[j + 1][i + 1]), pt(i + 1, j, hs[j][i + 1]));
+  }
+  if (!pos.length) return;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  const gm = mergeVertices(g, 1e-3); gm.computeVertexNormals();
+  groupeEnveloppe.add(new THREE.Mesh(gm, matEnv));
+  // on garde les arêtes du haut et du sol ; les arêtes verticales viennent surtout des crans de la grille
+  const ar = new THREE.EdgesGeometry(gm, 28).attributes.position.array, garde = [];
+  for (let q = 0; q < ar.length; q += 6) {
+    const dh = Math.abs(ar[q + 1] - ar[q + 4]), dxz = Math.hypot(ar[q] - ar[q + 3], ar[q + 2] - ar[q + 5]);
+    if (dh > 2 * dxz) continue;   // arêtes (presque) verticales : crans de la grille
+    garde.push(ar[q], ar[q + 1], ar[q + 2], ar[q + 3], ar[q + 4], ar[q + 5]);
+  }
+  const ga = new THREE.BufferGeometry(); ga.setAttribute('position', new THREE.Float32BufferAttribute(garde, 3));
+  groupeEnveloppe.add(new THREE.LineSegments(ga, new THREE.LineBasicMaterial({ color: 0x3D5A80, transparent: true, opacity: .85 })));
+  const Es = combiner(true).E;
+  const z = champ(Es.map(e => e > 0 ? 1 : null));
+  groupeZone.add(new THREE.Mesh(mergeGeometries(rectangles(z, x => x).map(r => boite(r, 0, 0.05))), new THREE.MeshBasicMaterial({ color: 0x9DB8D6, transparent: true, opacity: .55, depthWrite: false })));
+}
+
+// --- volume indicatif (bâtiment simple, toit à deux pentes si le faîtage le permet)
+const VI = RES.volume_indicatif;
+const groupeVolume = new THREE.Group(); scene.add(groupeVolume);
+const groupeEmprise = new THREE.Group(); scene.add(groupeEmprise);
+if (VI) {
+  const [i0, j0, i1, j1] = VI.rect_ij;
+  const u0 = i0 * PAS, v0 = j0 * PAS, w = VI.largeur_m, p = VI.profondeur_m;
+  const mat = new THREE.MeshStandardMaterial({ color: 0xC8794A, roughness: .8 });
+  const corps = new THREE.BoxGeometry(w, VI.egout_m, p); corps.translate(u0 + w / 2, VI.egout_m / 2, -(v0 + p / 2));
+  const mc = new THREE.Mesh(corps, mat); mc.castShadow = mc.receiveShadow = true; groupeVolume.add(mc);
+  groupeVolume.add(new THREE.LineSegments(new THREE.EdgesGeometry(corps), new THREE.LineBasicMaterial({ color: 0x4a2d1c })));
+  for (let n = 1; n < VI.niveaux; n++) {   // lignes de niveaux
+    const h = VI.egout_m * n / VI.niveaux;
+    groupeVolume.add(ligne([[u0, v0], [u0 + w, v0], [u0 + w, v0 + p], [u0, v0 + p]], 0x7a4528, h));
+  }
+  if (VI.faitage_m > VI.egout_m + 0.5) {    // prisme de toiture
+    const e = VI.egout_m, f = VI.faitage_m, long = VI.faitage_parallele_a === 'rue';
+    const P = long
+      ? [[u0, v0, e], [u0 + w, v0, e], [u0 + w, v0 + p / 2, f], [u0, v0 + p / 2, f], [u0, v0 + p, e], [u0 + w, v0 + p, e]]
+      : [[u0, v0, e], [u0, v0 + p, e], [u0 + w / 2, v0 + p, f], [u0 + w / 2, v0, f], [u0 + w, v0, e], [u0 + w, v0 + p, e]];
+    const pos = []; const tri = (a, b, c) => [a, b, c].forEach(i => { const q = V3(P[i][0], P[i][1], P[i][2]); pos.push(q.x, q.y, q.z); });
+    tri(0, 1, 2); tri(0, 2, 3); tri(5, 4, 3); tri(5, 3, 2); tri(0, 3, 4); tri(1, 5, 2);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+    const mt = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x9E5B3A, roughness: .85, side: THREE.DoubleSide }));
+    mt.castShadow = true; groupeVolume.add(mt);
+    groupeVolume.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 20), new THREE.LineBasicMaterial({ color: 0x4a2d1c })));
+  }
+  const emp = new THREE.Mesh(new THREE.BoxGeometry(w, 0.1, p), new THREE.MeshBasicMaterial({ color: 0xC8794A }));
+  emp.position.set(u0 + w / 2, 0.1, -(v0 + p / 2)); groupeEmprise.add(emp);
+  groupeEmprise.add(ligne([[u0, v0], [u0 + w, v0], [u0 + w, v0 + p], [u0, v0 + p]], 0x4a2d1c, 0.16));
+}
+
+// ------------------------------------------------------------ étiquettes HTML
+const calqueEtiq = document.getElementById('etiquettes');
+const etiquettes = [];
+function etiq(texte, pos, cls, quand) { const d = document.createElement('div'); d.className = 'etiq ' + cls; d.textContent = texte; calqueEtiq.appendChild(d); etiquettes.push({ d, pos, quand }); return d; }
+const echelleTexte = MODE_IMG ? 1.7 : 1;
+for (const c of S.cotes) {
+  const segs = c.segments; const s = segs[Math.floor(segs.length / 2)];
+  const a = uv([s[0], s[1]]), b = uv([s[2], s[3]]);
+  const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  // décalage vers l'intérieur pour lire le côté
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, inw = [-dy / L, dx / L];
+  const role = c.type === 'voie' ? 'voie' : (c.role || c.type);
+  if (c.longueur < 4) continue;
+  const lab = role === 'voie' ? 'voie' : role === 'laterale' ? 'latérale' : role === 'fond' ? 'fond' : 'à vérifier';
+  etiq(`${lab} · ${fmt(c.longueur, 1)} m`, V3(m[0] + inw[0] * 2.2, m[1] + inw[1] * 2.2, 0.2), 'cote', 'plan');
+}
+const nomsVoies = [...new Set(S.cotes.filter(c => c.type === 'voie' && c.route).map(c => c.route))];
+for (const c of S.cotes.filter(c => c.type === 'voie' && c.route && !params.has('anonyme'))) {
+  const s = c.segments[0], a = uv([s[0], s[1]]), b = uv([s[2], s[3]]);
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+  etiq(c.route, V3((a[0] + b[0]) / 2 + dy / L * 5.5, (a[1] + b[1]) / 2 - dx / L * 5.5, 0.2), 'voie', 'plan');
+}
+function placerEtiquettes(etape) {
+  for (const e of etiquettes) {
+    const vis = e.quand === 'plan' ? etape <= 3 : true;
+    if (!vis) { e.d.style.display = 'none'; continue; }
+    const p = e.pos.clone().project(camera);
+    e.d.style.display = Math.abs(p.x) > 1.05 || Math.abs(p.y) > 1.05 ? 'none' : 'block';
+    e.d.style.left = ((p.x + 1) / 2 * W) + 'px'; e.d.style.top = ((1 - p.y) / 2 * H) + 'px';
+    e.d.style.fontSize = (13 * echelleTexte) + 'px';
+  }
+}
+
+// ------------------------------------------------------------ caméras
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -500, 1000);
+const cible = V3(cu, cv, 0);
+const zoneDessin = MODE_IMG ? { haut: 0.04, bas: 0.36 } : { haut: 0.02, bas: 0.02 };   // part de l'écran laissée au cartouche
+function cadrer(dir, marge, hauteur) {
+  camera.position.copy(cible.clone().add(dir.clone().normalize().multiplyScalar(200)));
+  camera.up.set(0, 1, 0);
+  if (Math.abs(dir.y) > 0.999) camera.up.set(0, 0, -1);
+  camera.lookAt(cible);
+  camera.updateMatrixWorld();
+  const pts = []; for (const p of parc) for (const h of [0, hauteur]) pts.push(V3(p[0], p[1], h));
+  const inv = camera.matrixWorldInverse; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const p of pts) { const q = p.clone().applyMatrix4(inv); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
+  const wD = (x1 - x0) * (1 + marge), hD = (y1 - y0) * (1 + marge);
+  const dispo = 1 - zoneDessin.haut - zoneDessin.bas, asp = W / (H * dispo);
+  let demiH = Math.max(hD, wD / asp) / 2 / dispo, demiW = demiH * W / H;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const decal = (zoneDessin.bas - zoneDessin.haut) * demiH;   // pousse le dessin vers le haut
+  camera.left = cx - demiW; camera.right = cx + demiW; camera.top = cy + demiH - decal; camera.bottom = cy - demiH - decal;
+  camera.updateProjectionMatrix();
+}
+const DIR_PLAN = new THREE.Vector3(0, 1, 0);
+const DIR_AXO = new THREE.Vector3(-0.85, 0.95, 1.25);
+
+// ------------------------------------------------------------ étapes (images et vidéo)
+const C = RES.chiffres;
+const ref = `${S.parcelle.commune} · parcelle ${S.parcelle.section} ${S.parcelle.numero} · zone ${RG.zone} · cadastre IGN, PLU du ${RG.document?.date || ''}`;
+const ETAPES = {
+  1: { titre: 'La vraie parcelle, lue dans le cadastre', blocs: [[fmt(C.surface_parcelle_calculee_m2) + ' m²', 'surface calculée'], [fmt(S.cotes.filter(c => c.type === 'voie').reduce((a, c) => a + c.longueur, 0), 1) + ' m', 'de façade sur rue']] },
+  2: { titre: 'Les retraits grignotent le terrain', blocs: [] },
+  3: { titre: "Ce qui reste, et l'emprise permise", blocs: [[fmt(C.zone_hors_retraits_m2_indicatif) + ' m²', 'hors retraits'], [fmt(C.emprise_max_reglement_m2) + ' m²', `emprise max (${RG.regles.find(r => r.type === 'emprise_max')?.pourcentage ?? '—'} %)`]] },
+  4: { titre: "L'enveloppe maximale du règlement", blocs: [[fmt(C.hauteur_egout_max_m, 1) + ' m', "à l'égout"], [fmt(C.hauteur_faitage_max_m, 1) + ' m', 'au faîtage']] },
+  5: { titre: 'Un volume qui tient dedans', blocs: VI ? [['≈ ' + fmt(VI.surface_plancher_brute_m2) + ' m²', 'de plancher (brut, indicatif)'], [`R+${VI.niveaux - 1}`, `${fmt(VI.largeur_m, 1)} × ${fmt(VI.profondeur_m, 1)} m`]] : [] },
+  6: { titre: 'Ce que Claude n’a pas pu trancher', blocs: [] },
+};
+for (const r of RG.regles) if (['retrait', 'retrait_au_choix', 'prospect'].includes(r.type) && (r.indicatif || !r.groupe))
+  ETAPES[2].blocs.push([r.type === 'prospect' ? `H/${fmt(1 / r.ratio)}` : fmt(r.min, 1) + ' m', r.nom_court || r.nom]);
+ETAPES[2].blocs = ETAPES[2].blocs.slice(0, 4);
+
+function cartouche(n) {
+  const e = ETAPES[n], ca = document.getElementById('cartouche');
+  ca.querySelector('.num').textContent = `0${n} / 06`;
+  ca.querySelector('.titre').textContent = e.titre;
+  ca.querySelector('.ligne').innerHTML = e.blocs.map(b => `<div class="bloc"><div class="v">${b[0]}</div><div class="l">${b[1]}</div></div>`).join('');
+  ca.querySelector('.ref').textContent = ref;
+  document.body.classList.toggle('etape6', n === 6);
+}
+function liste() {
+  const L = document.getElementById('liste');
+  L.innerHTML = (RG.a_verifier || []).slice(0, 7).map(a => `<div class="it">${a.sujet}<span>${a.court || a.pourquoi}</span></div>`).join('');
+}
+
+const lisse = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const prog = (t, a, b) => lisse((t - a) / (b - a));
+// t en secondes : 0-1.6 parcelle ; 1.6-3.8 retraits ; 3.8-5.2 emprise ; 5.2-7.6 enveloppe ; 7.6-9.6 volume ; 9.6-11 tenue
+function etat(t) {
+  const k = prog(t, 5.0, 6.6);                 // bascule plan -> axo
+  const dir = DIR_PLAN.clone().lerp(DIR_AXO.clone().normalize(), k);
+  if (k < 0.001) dir.set(0, 1, 0.0005);
+  const hcad = 12 * k;
+  cadrer(dir, 0.55 - 0.40 * k, hcad);
+  groupeContexte.visible = true;
+  retraitsParRegle.forEach((m, i) => { const a = prog(t, 1.6 + i * 0.5, 2.1 + i * 0.5); m.visible = a > 0.01; m.material.opacity = 0.55 * a * (1 - prog(t, 5.2, 6.0)); });
+  groupeZone.visible = t > 3.6 && t < 6.2; groupeZone.children.forEach(m => m.material.opacity = 0.55 * prog(t, 3.6, 4.2) * (1 - prog(t, 5.6, 6.2)));
+  groupeEmprise.visible = t > 4.2 && t < 7.8;
+  const ke = prog(t, 5.6, 7.4); groupeEnveloppe.visible = ke > 0.001; groupeEnveloppe.scale.y = Math.max(ke, 0.001);
+  const kv = prog(t, 7.6, 9.2); groupeVolume.visible = kv > 0.001; groupeVolume.scale.y = Math.max(kv, 0.001);
+  groupeExistant.visible = t < 5.2;
+  const n = t < 1.6 ? 1 : t < 3.8 ? 2 : t < 5.2 ? 3 : t < 7.6 ? 4 : 5;
+  return n;
+}
+const T_CAPTURE = { '01': 1.2, '02': 3.7, '03': 4.9, '04': 7.5, '05': 10.5, '06': 10.5 };
+
+function nordEtEchelle() {
+  // flèche du nord : direction du nord (0,1) en local -> écran
+  const n0 = V3(...uv([0, 0])), n1 = V3(...uv([0, 10]));
+  const a = n0.clone().project(camera), b = n1.clone().project(camera);
+  const ang = Math.atan2((b.x - a.x) * W, (b.y - a.y) * H);
+  document.getElementById('fleche').setAttribute('transform', `rotate(${ang * 180 / Math.PI} 20 28)`);
+  const mPx = W / (camera.right - camera.left); const L = [5, 10, 20, 50].find(x => x * mPx > 140) || 50;
+  document.getElementById('echelle').innerHTML = `<div style="width:${L * mPx}px;height:8px;border:2px solid #1E1E1C;border-top:0"></div>${L} m`;
+}
+
+construireRetraits(); construireEnveloppe();
+if (MODE_IMG) {
+  const t = T !== null ? T : T_CAPTURE[CAPTURE];
+  const n = etat(t);
+  const num = CAPTURE ? parseInt(CAPTURE, 10) : n;
+  if (num === 6) { liste(); groupeVolume.visible = true; groupeEnveloppe.visible = true; rendu.domElement.style.opacity = .16; }
+  cartouche(num);
+  rendu.render(scene, camera); placerEtiquettes(n); nordEtEchelle();
+  document.getElementById('nord').style.display = (n <= 3) ? 'block' : 'none';
+  document.getElementById('echelle').style.display = (n <= 3) ? 'block' : 'none';
+  document.title = 'pret';
+} else {
+  // ---------------- mode interactif
+  etat(10.5);
+  groupeZone.visible = false; groupeEmprise.visible = false;
+  retraitsParRegle.forEach(m => { m.visible = true; m.material.opacity = .35; });
+  const controles = new OrbitControls(camera, rendu.domElement); controles.target.copy(cible); controles.update();
+  const P = document.getElementById('panneau');
+  const pdf = RG.document?.url || '';
+  const ch = [['Surface de la parcelle', fmt(C.surface_parcelle_calculee_m2) + ' m²'], ['Emprise max (pourcentage)', fmt(C.emprise_max_reglement_m2) + ' m²'],
+    ['Au sol hors retraits (prudent)', fmt(C.zone_hors_retraits_m2_indicatif) + ' m²'], ["Hauteur à l'égout / faîtage", fmt(C.hauteur_egout_max_m, 1) + ' / ' + fmt(C.hauteur_faitage_max_m, 1) + ' m'],
+    ['Pleine terre minimum', fmt(C.pleine_terre_min_m2) + ' m²']];
+  if (VI) ch.push(['Volume indicatif', `${fmt(VI.largeur_m, 1)} × ${fmt(VI.profondeur_m, 1)} m · R+${VI.niveaux - 1}`], ['Surface de plancher brute indicative', '≈ ' + fmt(VI.surface_plancher_brute_m2) + ' m²']);
+  if (C.places_stationnement_indicatives != null) ch.push(['Places de stationnement exigées', C.places_stationnement_indicatives]);
+  P.innerHTML = `<h1>${S.parcelle.commune} · ${S.parcelle.section} ${S.parcelle.numero}</h1>
+   <div class="petit">Zone ${RG.zone} · <a href="${pdf}" target="_blank">règlement (PDF)</a> · étude indicative, à confirmer</div>
+   <div class="onglets" style="margin-top:12px"><button class="actif" data-o="r">Règles</button> <button data-o="v">À vérifier (${(RG.a_verifier || []).length})</button></div>
+   <div id="o-r"><h2>Chiffres</h2>${ch.map(c => `<div class="chiffre"><span>${c[0]}</span><b>${c[1]}</b></div>`).join('')}
+   <h2>Règles (clique pour lire le texte)</h2><div id="regles"></div>
+   <h2>Calques</h2>
+   <label><input type="checkbox" id="c-env" checked> Enveloppe maximale</label><br>
+   <label><input type="checkbox" id="c-vol" checked> Volume indicatif</label><br>
+   <label><input type="checkbox" id="c-ret" checked> Retraits</label><br>
+   <label><input type="checkbox" id="c-ctx" checked> Bâtiments voisins</label></div>
+   <div id="o-v" style="display:none"><h2>Ce que Claude n'a pas pu trancher</h2>${(RG.a_verifier || []).map(a => `<div class="verif"><b>${a.sujet}</b><br>${a.pourquoi}</div>`).join('')}
+   <h2>Hypothèses</h2>${Object.entries(RG.hypotheses || {}).map(([k, v]) => `<div class="petit">${k} : ${v}</div>`).join('')}${(RG.hypotheses_texte || []).map(h => `<div class="petit">${h}</div>`).join('')}</div>`;
+  P.querySelectorAll('.onglets button').forEach(b => b.onclick = () => { P.querySelectorAll('.onglets button').forEach(x => x.classList.remove('actif')); b.classList.add('actif'); document.getElementById('o-r').style.display = b.dataset.o === 'r' ? '' : 'none'; document.getElementById('o-v').style.display = b.dataset.o === 'v' ? '' : 'none'; });
+  const R = document.getElementById('regles');
+  for (const r of RG.regles) {
+    const geo = RES.calques.some(c => c.id === r.id);
+    const d = document.createElement('div'); d.className = 'regle-l';
+    d.innerHTML = `<label>${geo ? `<input type="checkbox" checked data-id="${r.id}">` : '<span style="width:13px"></span>'}<span class="pastille" style="background:${r._couleur || (geo ? '#6F8FB5' : '#cfc7b7')}"></span>${r.nom}${r.variante ? ' <span class="petit">(' + r.variante + ')</span>' : ''}</label>
+      <blockquote>« ${r.citation} »</blockquote><div class="src">${r.article || ''} · page ${r.page || '?'}${r.lecture ? ' · ' + r.lecture : ''}</div>`;
+    d.addEventListener('click', ev => { if (ev.target.tagName !== 'INPUT') d.classList.toggle('ouverte'); });
+    const cb = d.querySelector('input'); if (cb) cb.onchange = () => { actives[r.id] = cb.checked; construireEnveloppe(); retraitsParRegle.forEach(m => { if (m.userData.id === r.id) m.visible = cb.checked; }); };
+    R.appendChild(d);
+  }
+  document.getElementById('c-env').onchange = e => groupeEnveloppe.visible = e.target.checked;
+  document.getElementById('c-vol').onchange = e => groupeVolume.visible = e.target.checked;
+  document.getElementById('c-ret').onchange = e => groupeRetraits.visible = e.target.checked;
+  document.getElementById('c-ctx').onchange = e => groupeBatiments.visible = e.target.checked;
+  addEventListener('resize', () => location.reload());
+  (function boucle() { requestAnimationFrame(boucle); controles.update(); rendu.render(scene, camera); placerEtiquettes(5); })();
+}
+</script>
+</body>
+</html>

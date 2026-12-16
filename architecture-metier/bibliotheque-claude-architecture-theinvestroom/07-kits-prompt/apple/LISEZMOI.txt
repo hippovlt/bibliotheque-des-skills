@@ -1,0 +1,5 @@
+avant.html : l'appli d'exemple, volontairement ratée, écrite par the.invest.room.
+premium-sans-skill.html : sortie brute de Claude Code, session neuve, prompt « Rends-la plus premium », sans skill.
+apres-avec-skill.html et audit.md : sorties brutes de Claude Code, session neuve, skill apple-design installé, avec le prompt de la ressource.
+Tests faits le 2 novembre 2026. Ouvre les pages .html dans ton navigateur (mode mobile des outils de développement pour le glisser).
+Le skill apple-design n'est pas inclus : il est publié par Emil Kowalski (licence MIT) sur https://github.com/emilkowalski/skills

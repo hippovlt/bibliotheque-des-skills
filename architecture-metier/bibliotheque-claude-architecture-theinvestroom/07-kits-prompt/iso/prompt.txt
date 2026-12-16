@@ -1,0 +1,6 @@
+Voici le plan de mon appartement : plan-appartement.png. Fais-en une maison de poupée en vue isométrique. Un seul fichier maison-poupee.html, avec Three.js chargé depuis un CDN, que j'ouvre dans mon navigateur sans rien installer.
+- Lis vraiment le plan : cotes, épaisseurs des murs, portes, fenêtres. Les murs suivent le plan à l'échelle, pièce par pièce. Hauteur sous plafond 2,50 m.
+- Une animation qui se lance toute seule et tourne en boucle : d'abord le plan à plat vu de dessus, puis la caméra bascule en isométrie (caméra orthographique) et les murs montent, puis le plafond se soulève et s'envole comme le toit d'une maison de poupée, puis les pièces se meublent une à une avec des meubles simples à l'échelle (lit, canapé, table, cuisine, baignoire…) et quelques petits personnages.
+- Le dessus des murs en couleur sombre, comme une coupe, un sol différent par pièce (parquet, carrelage), palette douce et pastel, ombres douces, fond uni.
+- À la fin, le nom de chaque pièce flotte au-dessus d'elle.
+Termine en me disant ce que tu as lu sur le plan et ce que tu as supposé.

@@ -1,0 +1,8 @@
+Voici le plan de ma maison : plan-maison.png. Fais-en une maison en 3D qu'on visite au clavier, comme dans un jeu vidéo. Un seul fichier maison.html, avec Three.js chargé depuis un CDN, que j'ouvre dans mon navigateur sans rien installer.
+- Lis vraiment le plan : cotes, épaisseurs des murs, portes, fenêtres. Les murs suivent le plan à l'échelle, pièce par pièce. Hauteur sous plafond 2,50 m.
+- Les meubles dessinés sur le plan deviennent des volumes simples, à leur place et à leur taille : canapé, table et chaises, îlot, cuisine, lits, baignoire, douche. La terrasse en bois aussi.
+- On démarre devant la porte d'entrée, à hauteur d'yeux (1,60 m), tourné vers l'intérieur.
+- Flèches haut et bas (ou Z et S) pour avancer et reculer, flèches gauche et droite (ou Q et D) pour tourner. On ne traverse ni les murs ni les meubles. Pas besoin de cliquer pour commencer.
+- Touche V : vue maquette, la maison entière vue de haut en 3/4, sans toit ni plafond, qui tourne lentement sur elle-même. V à nouveau pour revenir à la visite.
+- Parquet clair, murs blancs, lumière chaude de fin d'après-midi qui entre par les baies, ombres douces, un jardin d'herbe autour. Le nom de chaque pièce écrit discrètement au sol.
+Termine en me disant ce que tu as lu sur le plan et ce que tu as supposé.

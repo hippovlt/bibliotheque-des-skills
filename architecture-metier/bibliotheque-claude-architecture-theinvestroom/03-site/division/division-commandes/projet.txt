@@ -1,0 +1,7 @@
+Mon projet (exemple à remplacer par le tien) : je garde ma maison et je vends une partie de mon jardin comme terrain à bâtir.
+
+- Lot A (conservé) : la maison existante et son annexe, telles quelles, avec l'entrée actuelle sur la rue.
+- Lot B (détaché, à vendre) : la partie sud du terrain, côté jardin, avec un accès direct sur la rue des Sources.
+- Je veux le lot B le plus grand possible, tant que ma maison reste conforme au règlement de la zone sur le lot A.
+- La nouvelle limite est une ligne droite d'un côté à l'autre du terrain (de la rue à la limite opposée).
+- Pas de voie ni d'espace commun : chaque lot donne directement sur la rue.

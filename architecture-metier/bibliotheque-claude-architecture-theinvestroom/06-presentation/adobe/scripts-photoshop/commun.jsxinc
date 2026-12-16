@@ -1,0 +1,47 @@
+﻿// Commun aux commandes du kit ADOBE (the.invest.room) : raccourcis Photoshop et rythme.
+// Une courte pause entre deux gestes, pour voir chaque calque arriver dans Photoshop.
+function s(x){ return stringIDToTypeID(x); }
+function c(x){ return charIDToTypeID(x); }
+var PAUSE = 450;
+function voir(ms){ app.refresh(); $.sleep(ms === undefined ? PAUSE : ms); }
+
+// Paramètres : Claude les écrit dans parametres.txt, à côté des scripts (une ligne cle=valeur : fichier, zone, titre, sous).
+// Le compte rendu de la commande s'écrit dans journal.txt, au même endroit, et Claude le lit.
+var DOSSIER_KIT = File($.fileName).parent;
+var ARGS = {};
+(function(){
+  var f = new File(DOSSIER_KIT + "/parametres.txt");
+  if (f.exists){ f.encoding = "UTF-8"; f.open("r"); while(!f.eof){ var l = f.readln(); var i = l.indexOf("="); if (i > 0) ARGS[l.substr(0,i)] = l.substr(i+1); } f.close(); }
+  var j = new File(DOSSIER_KIT + "/journal.txt"); j.encoding = "UTF-8"; j.open("w"); j.close();
+})();
+
+function doc(){
+  if (ARGS.fichier){
+    var f = new File(ARGS.fichier);
+    for (var i = 0; i < app.documents.length; i++){ var nom = null; try { nom = app.documents[i].fullName.fsName; } catch (e) {} if (nom == f.fsName) { app.activeDocument = app.documents[i]; return app.activeDocument; } }  // un document jamais enregistré n'a pas de chemin : on le saute
+    if (f.exists) return app.open(f);
+  }
+  if (app.documents.length === 0) throw new Error("Aucun document ouvert : ouvre ta photo dans Photoshop ou donne son chemin.");
+  return app.activeDocument;
+}
+function calque(nom){ var d = app.activeDocument; for (var i = 0; i < d.layers.length; i++){ if (d.layers[i].name === nom) return d.layers[i]; } return null; }
+function rgb(r,g,b){ var x = new ActionDescriptor(); x.putDouble(c("Rd  "),r); x.putDouble(c("Grn "),g); x.putDouble(c("Bl  "),b); return x; }
+
+// Calque de réglage modifiable : on le crée vide, puis on règle ses valeurs (cls = type de réglage).
+function reglage(nom, cls, props){
+  var d = new ActionDescriptor(); var r = new ActionReference(); r.putClass(c("AdjL")); d.putReference(c("null"), r);
+  var l = new ActionDescriptor(); l.putClass(c("Type"), cls); d.putObject(c("Usng"), c("AdjL"), l);
+  executeAction(c("Mk  "), d, DialogModes.NO);
+  if (props){ var e = new ActionDescriptor(); var q = new ActionReference(); q.putEnumerated(c("AdjL"), c("Ordn"), c("Trgt")); e.putReference(c("null"), q); e.putObject(c("T   "), cls, props); executeAction(c("setd"), e, DialogModes.NO); }
+  app.activeDocument.activeLayer.name = nom;
+}
+// Calque de remplissage couleur unie (modifiable), avec mode de fusion et opacité.
+function aplat(nom, col, mode, opacite){
+  var d = new ActionDescriptor(); var r = new ActionReference(); r.putClass(s("contentLayer")); d.putReference(c("null"), r);
+  var k = new ActionDescriptor(); k.putObject(c("Clr "), c("RGBC"), col);
+  var l = new ActionDescriptor(); l.putObject(c("Type"), s("solidColorLayer"), k); d.putObject(c("Usng"), s("contentLayer"), l);
+  executeAction(c("Mk  "), d, DialogModes.NO);
+  var L = app.activeDocument.activeLayer; L.name = nom; L.blendMode = mode; L.opacity = opacite;
+}
+function selectionRect(x0,y0,x1,y1){ app.activeDocument.selection.select([[x0,y0],[x1,y0],[x1,y1],[x0,y1]]); }
+function journal(txt){ var f = new File(DOSSIER_KIT + "/journal.txt"); f.encoding = "UTF-8"; f.open("a"); f.writeln(txt); f.close(); }

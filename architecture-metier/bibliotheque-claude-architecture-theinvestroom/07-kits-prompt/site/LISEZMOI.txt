@@ -1,0 +1,10 @@
+Site de vente fait par Claude Code (the.invest.room, 12/11/2026)
+
+1. Crée un dossier avec rendus/ (tes images : vues aériennes, coupe d'un étage, intérieur, façade, toit…) et fiche.txt
+   (ce que tu sais du bâtiment ; modèle : fiche-exemple.txt).
+2. Ouvre Claude Code dans ce dossier, choisis Fable 5.2 (/model), colle le contenu de prompt.txt.
+3. Le site arrive dans site/index.html : ouvre-le dans ton navigateur.
+
+exemple/ contient le site sorti tel quel de notre essai (session neuve, Fable 5.2, 5 min 34 s), avec ses 6 images.
+Images d'exemple : rendus de Snowdon Towers (projet d'exemple d'Autodesk Revit 2025) publiés par @arch_ai_lab sur Instagram,
+repris avec crédit pour montrer la méthode. Pour ton projet, mets tes propres images.

@@ -1,0 +1,20 @@
+BIBLIOTHÈQUE CLAUDE CODE POUR L'ARCHITECTURE — the.invest.room
+=================================================================
+
+133 skills Claude Code, rangés en 37 kits par thème, plus 18 kits livrés en prompt.
+Chaque kit a sa page avec ce qu'il a donné sur un exemple.
+La page de chaque kit (exemples en vidéo) : https://theinvestroom.pages.dev/<nom-du-kit>/
+La bibliothèque en ligne : https://theinvestroom.pages.dev/skills/
+
+INSTALLER UN KIT
+1. Installe Claude Code (https://claude.com/claude-code) : il faut un abonnement Claude Pro ou Max, ou un compte API.
+2. Copie le dossier du kit (par ex. 01-releve/pavillon) là où tu veux travailler.
+3. Ouvre un terminal dans ce dossier et tape : claude
+4. Tape / puis le nom du skill (ex. /releve maison.jpg). La liste des skills du kit est dans .claude/skills/.
+
+Les dossiers .claude sont cachés sous Windows et macOS : affiche les fichiers cachés pour les voir
+(Windows : Affichage > Éléments masqués ; Mac : Cmd + Maj + point).
+
+RESTER JUSTE
+Les dessins sortis par Claude sont des documents de travail : cotes, surfaces, règles d'urbanisme et pièces
+de permis restent à vérifier par toi (ou par un architecte) avant tout dépôt. Les kits disent ce qu'ils supposent.

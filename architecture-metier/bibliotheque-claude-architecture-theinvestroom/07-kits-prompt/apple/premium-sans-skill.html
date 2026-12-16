@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f2">
+<title>Mes chantiers</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --surface: #ffffff;
+    --surface-2: #f1efea;
+    --text: #17171a;
+    --text-2: #5d5d66;
+    --text-3: #8d8d96;
+    --line: rgba(23, 23, 26, 0.08);
+    --line-strong: rgba(23, 23, 26, 0.14);
+    --accent: #1f3a5f;
+    --accent-press: #172c48;
+    --accent-soft: rgba(31, 58, 95, 0.08);
+    --ok: #2f7d5b;
+    --ok-soft: rgba(47, 125, 91, 0.1);
+    --warn: #b7791f;
+    --late: #b4423a;
+    --late-soft: rgba(180, 66, 58, 0.09);
+    --track: rgba(23, 23, 26, 0.07);
+    --shadow-sm: 0 1px 2px rgba(23, 23, 26, 0.04), 0 1px 1px rgba(23, 23, 26, 0.03);
+    --shadow-md: 0 1px 2px rgba(23, 23, 26, 0.04), 0 8px 24px -8px rgba(23, 23, 26, 0.12);
+    --shadow-lg: 0 -12px 40px -12px rgba(23, 23, 26, 0.25);
+    --radius: 16px;
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0f11;
+      --surface: #18181b;
+      --surface-2: #222226;
+      --text: #f2f2f3;
+      --text-2: #a8a8b0;
+      --text-3: #75757e;
+      --line: rgba(255, 255, 255, 0.07);
+      --line-strong: rgba(255, 255, 255, 0.13);
+      --accent: #d9e3f0;
+      --accent-press: #c3d1e4;
+      --accent-soft: rgba(217, 227, 240, 0.1);
+      --ok: #5fbf93;
+      --ok-soft: rgba(95, 191, 147, 0.13);
+      --warn: #e0a54b;
+      --late: #e57a70;
+      --late-soft: rgba(229, 122, 112, 0.13);
+      --track: rgba(255, 255, 255, 0.08);
+      --shadow-sm: none;
+      --shadow-md: none;
+      --shadow-lg: 0 -12px 40px -12px rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); font-family: var(--font);
+    font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .app { max-width: 560px; margin: 0 auto; padding: 0 20px calc(176px + var(--safe-b)); }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* En-tête */
+  .header { padding: 44px 0 20px; }
+  .header h1 { margin: 0; font-size: 30px; font-weight: 650; letter-spacing: -0.025em; line-height: 1.15; }
+
+  /* Indicateurs */
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  }
+  .stat { padding: 16px 16px 14px; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat b { display: block; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .stat span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--text-2); }
+  .stat.alerte b { color: var(--late); }
+
+  /* Recherche */
+  .recherche { position: relative; margin: 16px 0 24px; }
+  .recherche svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--text-3); pointer-events: none; }
+  .recherche input {
+    width: 100%; height: 44px; padding: 0 14px 0 40px; border-radius: 12px;
+    border: 1px solid var(--line-strong); background: var(--surface); font-size: 15px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .recherche input::placeholder { color: var(--text-3); }
+  .recherche input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+
+  /* Cartes */
+  .liste { display: grid; gap: 12px; }
+  .carte {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; box-shadow: var(--shadow-md);
+    display: grid; grid-template-columns: 44px 1fr; column-gap: 14px;
+  }
+  .carte .emoji {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2);
+    display: grid; place-items: center; font-size: 22px; line-height: 1;
+  }
+  .carte .tete { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-width: 0; }
+  .carte .titres { min-width: 0; }
+  .carte h2 { margin: 1px 0 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+  .carte .adresse { margin-top: 2px; font-size: 13px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .carte .corps { grid-column: 1 / -1; margin-top: 16px; }
+  .meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; }
+  .meta .phase { color: var(--text-2); }
+  .meta .phase::first-letter { text-transform: uppercase; }
+  .meta .valeur { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .barre { height: 6px; margin-top: 8px; border-radius: 99px; background: var(--track); overflow: hidden; }
+  .barre div { height: 100%; border-radius: inherit; transform-origin: left; animation: remplir .9s var(--ease) both .15s; }
+  @keyframes remplir { from { transform: scaleX(0); } }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 2px 8px; border-radius: 99px;
+    font-size: 11.5px; font-weight: 600; color: var(--late); background: var(--late-soft); vertical-align: 1px;
+  }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  .voir {
+    flex: none; height: 32px; padding: 0 14px; border-radius: 99px; cursor: pointer;
+    border: 1px solid var(--line-strong); background: var(--surface); font-size: 13px; font-weight: 550;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .12s ease;
+  }
+  .voir:hover { background: var(--surface-2); }
+  .voir:active { transform: scale(.96); }
+  .voir.ok { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+  .voir.ok::before {
+    content: ""; width: 12px; height: 12px; flex: none;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    animation: pop .3s var(--ease);
+  }
+  @keyframes pop { from { transform: scale(0); } }
+
+  /* Bouton principal */
+  .ajouter {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(80px + var(--safe-b));
+    width: calc(100% - 40px); max-width: 520px; height: 52px; border: none; border-radius: 14px; cursor: pointer;
+    background: var(--accent); color: var(--bg); font-size: 15px; font-weight: 600; letter-spacing: -0.005em;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 8px 24px -8px rgba(31, 58, 95, 0.55); transition: background .15s ease, transform .12s ease;
+    z-index: 5;
+  }
+  .ajouter:hover { background: var(--accent-press); }
+  .ajouter:active { transform: translateX(-50%) scale(.98); }
+  .ajouter svg { width: 18px; height: 18px; }
+
+  /* Navigation */
+  .nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+    padding: 8px 0 calc(8px + var(--safe-b));
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    border-top: 1px solid var(--line);
+  }
+  .nav .items { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .nav a {
+    display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0;
+    color: var(--text-3); font-size: 11px; font-weight: 500; text-decoration: none; transition: color .15s ease;
+  }
+  .nav a svg { width: 22px; height: 22px; }
+  .nav a[aria-current="page"], .nav a:hover { color: var(--text); }
+
+  /* Panneau */
+  .voile {
+    position: fixed; inset: 0; z-index: 10; background: rgba(10, 10, 12, 0.4);
+    opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s;
+  }
+  .voile.visible { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+  .panneau {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 11; margin: 0 auto; max-width: 560px;
+    background: var(--surface); border-radius: 24px 24px 0 0; box-shadow: var(--shadow-lg);
+    padding: 12px 20px calc(24px + var(--safe-b));
+    transform: translateY(105%); visibility: hidden;
+    transition: transform .45s var(--ease), visibility 0s linear .45s;
+  }
+  .panneau.ouvert { transform: translateY(0); visibility: visible; transition: transform .5s var(--ease); }
+  .panneau .poignee { width: 36px; height: 5px; border-radius: 99px; background: var(--line-strong); margin: 0 auto 18px; }
+  .panneau h3 { margin: 0 0 18px; font-size: 20px; font-weight: 650; letter-spacing: -0.02em; }
+  .panneau input {
+    display: block; width: 100%; height: 50px; margin: 0 0 10px; padding: 0 14px; border-radius: 12px;
+    border: 1px solid var(--line-strong); background: var(--surface-2); font-size: 16px;
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .panneau input::placeholder { color: var(--text-3); }
+  .panneau input:focus { outline: none; background: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .panneau .valider {
+    width: 100%; height: 52px; margin-top: 8px; border: none; border-radius: 14px; cursor: pointer;
+    background: var(--accent); color: var(--surface); font-size: 15px; font-weight: 600;
+    transition: background .15s ease, transform .12s ease;
+  }
+  .panneau .valider:hover { background: var(--accent-press); }
+  .panneau .valider:active { transform: scale(.98); }
+  .panneau .fermer {
+    position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--surface-2); color: var(--text-2); display: grid; place-items: center; transition: background .15s ease;
+  }
+  .panneau .fermer:hover { background: var(--line-strong); }
+  .panneau .fermer svg { width: 14px; height: 14px; }
+
+  @media (min-width: 600px) {
+    .header { padding-top: 64px; }
+    .header h1 { font-size: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+  <main class="app">
+    <header class="header"><h1>Mes chantiers</h1></header>
+
+    <section class="stats" aria-label="Indicateurs">
+      <div class="stat"><b>3</b><span>Chantiers</span></div>
+      <div class="stat"><b>58%</b><span>Avancement</span></div>
+      <div class="stat alerte"><b>2</b><span>Retards</span></div>
+    </section>
+
+    <div class="recherche">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Rechercher..." aria-label="Rechercher">
+    </div>
+
+    <div class="liste">
+      <article class="carte">
+        <div class="emoji" aria-hidden="true">🏗️</div>
+        <div class="tete">
+          <div class="titres">
+            <h2>Maison Duval</h2>
+            <div class="adresse">12 rue des Lilas, Nantes</div>
+          </div>
+          <button class="voir" type="button">Voir</button>
+        </div>
+        <div class="corps">
+          <div class="meta"><span class="phase">gros œuvre</span><span class="valeur">72%</span></div>
+          <div class="barre" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Avancement Maison Duval"><div style="width:72%;background:var(--ok)"></div></div>
+        </div>
+      </article>
+
+      <article class="carte">
+        <div class="emoji" aria-hidden="true">🏢</div>
+        <div class="tete">
+          <div class="titres">
+            <h2>Bureaux Quai Ouest</h2>
+            <div class="adresse">4 quai Ouest, Lyon</div>
+          </div>
+          <button class="voir" type="button">Voir</button>
+        </div>
+        <div class="corps">
+          <div class="meta"><span><span class="phase">second œuvre</span><span class="badge">En retard</span></span><span class="valeur">41%</span></div>
+          <div class="barre" role="progressbar" aria-valuenow="41" aria-valuemin="0" aria-valuemax="100" aria-label="Avancement Bureaux Quai Ouest"><div style="width:41%;background:var(--late)"></div></div>
+        </div>
+      </article>
+
+      <article class="carte">
+        <div class="emoji" aria-hidden="true">🏫</div>
+        <div class="tete">
+          <div class="titres">
+            <h2>École Jean Moulin</h2>
+            <div class="adresse">Avenue de la Gare, Rennes</div>
+          </div>
+          <button class="voir" type="button">Voir</button>
+        </div>
+        <div class="corps">
+          <div class="meta"><span class="phase">menuiseries</span><span class="valeur">61%</span></div>
+          <div class="barre" role="progressbar" aria-valuenow="61" aria-valuemin="0" aria-valuemax="100" aria-label="Avancement École Jean Moulin"><div style="width:61%;background:var(--warn)"></div></div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <button class="ajouter" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    Ajouter un chantier
+  </button>
+
+  <nav class="nav" aria-label="Navigation principale">
+    <div class="items">
+      <a href="#" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        Home
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+        Page 2
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </a>
+    </div>
+  </nav>
+
+  <div class="voile"></div>
+  <div class="panneau" role="dialog" aria-modal="true" aria-labelledby="titre-panneau">
+    <div class="poignee" aria-hidden="true"></div>
+    <button class="fermer" type="button" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <h3 id="titre-panneau">Nouveau chantier</h3>
+    <input placeholder="Nom du chantier" aria-label="Nom du chantier">
+    <input placeholder="Adresse" aria-label="Adresse">
+    <button class="valider" type="button">Valider</button>
+  </div>
+
+<script>
+  // « Voir » passe à l'état « OK ! » — retour visuel immédiat
+  document.querySelectorAll('.voir').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.classList.add('ok');
+      b.textContent = 'OK !';
+    });
+  });
+
+  var voile = document.querySelector('.voile');
+  var panneau = document.querySelector('.panneau');
+  var declencheur = document.querySelector('.ajouter');
+
+  function ouvrir() {
+    voile.classList.add('visible');
+    panneau.classList.add('ouvert');
+    setTimeout(function () { panneau.querySelector('input').focus({ preventScroll: true }); }, 350);
+  }
+  function fermer() {
+    if (!panneau.classList.contains('ouvert')) return;
+    panneau.classList.remove('ouvert');
+    voile.classList.remove('visible');
+    declencheur.focus({ preventScroll: true });
+  }
+
+  declencheur.addEventListener('click', ouvrir);
+  document.querySelector('.fermer').addEventListener('click', fermer);
+  voile.addEventListener('click', fermer);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+</script>
+</body>
+</html>

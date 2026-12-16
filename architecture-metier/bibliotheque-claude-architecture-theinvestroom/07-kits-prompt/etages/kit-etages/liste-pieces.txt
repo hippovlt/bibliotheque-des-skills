@@ -1,0 +1,29 @@
+Résidence Les Tilleuls — petit immeuble de logements, 5 niveaux
+Emprise environ 12 m x 10 m. Escalier et ascenseur au centre du côté nord, à tous les niveaux.
+
+RDC (hauteur 3,00 m)
+- Hall d'entrée : 20 m²
+- Boulangerie : 58 m²
+- Local vélos : 16 m²
+- Local poubelles : 7 m²
+- Escalier et ascenseur : 15 m²
+
+R+1 (hauteur 2,70 m)
+- Appartement T3 : séjour 25 m², cuisine 9 m², chambre 1 12 m², chambre 2 10 m², salle de bains 5 m², WC 2 m², entrée 5 m²
+- Appartement T2 : séjour et cuisine 26 m², chambre 12 m², salle de bains 5 m², entrée 4 m²
+- Palier, escalier et ascenseur : 15 m²
+
+R+2 (hauteur 2,70 m)
+- Appartement T3 : séjour 25 m², cuisine 9 m², chambre 1 12 m², chambre 2 10 m², salle de bains 5 m², WC 2 m², entrée 5 m²
+- Appartement T2 : séjour et cuisine 26 m², chambre 12 m², salle de bains 5 m², entrée 4 m²
+- Palier, escalier et ascenseur : 15 m²
+
+R+3 (hauteur 2,70 m)
+- Appartement T4 : séjour 30 m², cuisine 10 m², chambre 1 13 m², chambre 2 11 m², chambre 3 10 m², salle de bains 6 m², WC 2 m², entrée 7 m²
+- Studio : pièce de vie 18 m², salle d'eau 4 m²
+- Palier, escalier et ascenseur : 15 m²
+
+R+4, attique en retrait (hauteur 2,70 m)
+- Appartement T3 : séjour 28 m², cuisine 9 m², chambre 1 12 m², chambre 2 11 m², salle de bains 5 m², entrée 5 m²
+- Terrasse : 30 m²
+- Palier, escalier et ascenseur : 15 m²

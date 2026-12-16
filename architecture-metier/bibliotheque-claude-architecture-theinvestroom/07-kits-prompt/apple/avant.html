@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes chantiers</title>
+<style>
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #eeeeee; color: #333; }
+  .header {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    height: 96px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.35);
+  }
+  .header h1 {
+    margin: 0; color: #fff; font-family: "Arial Black", Arial, sans-serif; font-size: 26px;
+    letter-spacing: 4px; text-transform: uppercase; text-shadow: 3px 3px 0 #000;
+  }
+  .stats { display: flex; justify-content: space-around; margin: 18px 8px; }
+  .stat { background: #ff9800; color: #fff; padding: 10px 6px; width: 30%; text-align: center; border: 3px solid #e65100; border-radius: 2px; }
+  .stat b { display: block; font-size: 22px; font-family: Georgia, serif; }
+  .stat span { font-size: 10px; text-transform: uppercase; color: #ffe0b2; }
+  .recherche { margin: 0 12px 12px; }
+  .recherche input { width: 100%; box-sizing: border-box; padding: 9px; border: 2px solid #999; font-size: 13px; background: #fafafa; }
+  .liste { padding: 0 12px 190px; }
+  .carte {
+    background: #fff; border: 2px solid #cccccc; margin-bottom: 14px; padding: 12px; text-align: center;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.25);
+  }
+  .carte:nth-child(2) { border-radius: 22px; }
+  .carte:nth-child(3) { border-radius: 0; }
+  .carte .emoji { font-size: 30px; }
+  .carte h2 { margin: 4px 0; font-size: 17px; font-family: Georgia, serif; color: #2575fc; text-decoration: underline; }
+  .carte .adresse { font-size: 11px; color: #bbbbbb; }
+  .barre { height: 14px; background: #ddd; margin: 10px 0 6px; border: 1px solid #999; }
+  .barre div { height: 100%; }
+  .carte .pct { font-size: 11px; color: #aaaaaa; }
+  .voir {
+    margin-top: 8px; background: #9c27b0; color: #fff; border: none; padding: 7px 16px; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 2px; cursor: pointer;
+  }
+  .voir.ok { background: #4caf50; }
+  .ajouter {
+    position: fixed; left: 12px; right: 12px; bottom: 78px; background: #ff5722; color: #fff; border: 3px solid #bf360c;
+    padding: 14px; font-size: 15px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;
+    box-shadow: 0 6px 0 #000; cursor: pointer;
+  }
+  .nav {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 62px; background: #9e9e9e; border-top: 4px solid #616161;
+    display: flex; justify-content: space-around; align-items: center;
+  }
+  .nav a { color: #eeeeee; font-size: 12px; text-decoration: none; text-align: center; }
+  .nav a span { display: block; font-size: 20px; }
+  .voile { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; }
+  .panneau {
+    position: fixed; left: 0; right: 0; bottom: -420px; height: 400px; background: #fff; border-top: 6px solid #6a11cb;
+    transition: bottom 0.7s linear; padding: 16px; box-sizing: border-box; text-align: center;
+  }
+  .panneau.ouvert { bottom: 0; }
+  .panneau h3 { font-family: "Arial Black", Arial, sans-serif; text-transform: uppercase; color: #6a11cb; margin-top: 0; }
+  .panneau input { display: block; width: 100%; box-sizing: border-box; margin: 10px 0; padding: 10px; border: 2px solid #999; }
+  .panneau .valider { background: #4caf50; color: #fff; border: none; padding: 12px; width: 100%; font-weight: bold; text-transform: uppercase; }
+  .panneau .fermer { position: absolute; top: 10px; right: 14px; font-size: 22px; color: #999; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="header"><h1>Mes chantiers</h1></div>
+
+  <div class="stats">
+    <div class="stat"><b>3</b><span>chantiers</span></div>
+    <div class="stat"><b>58%</b><span>avancement</span></div>
+    <div class="stat"><b>2</b><span>retards</span></div>
+  </div>
+
+  <div class="recherche"><input placeholder="Rechercher..."></div>
+
+  <div class="liste">
+    <div class="carte">
+      <div class="emoji">🏗️</div>
+      <h2>Maison Duval</h2>
+      <div class="adresse">12 rue des Lilas, Nantes</div>
+      <div class="barre"><div style="width:72%;background:#4caf50"></div></div>
+      <div class="pct">72% - gros œuvre</div>
+      <button class="voir">Voir</button>
+    </div>
+    <div class="carte">
+      <div class="emoji">🏢</div>
+      <h2>Bureaux Quai Ouest</h2>
+      <div class="adresse">4 quai Ouest, Lyon</div>
+      <div class="barre"><div style="width:41%;background:#f44336"></div></div>
+      <div class="pct">41% - second œuvre - EN RETARD</div>
+      <button class="voir">Voir</button>
+    </div>
+    <div class="carte">
+      <div class="emoji">🏫</div>
+      <h2>École Jean Moulin</h2>
+      <div class="adresse">Avenue de la Gare, Rennes</div>
+      <div class="barre"><div style="width:61%;background:#ff9800"></div></div>
+      <div class="pct">61% - menuiseries</div>
+      <button class="voir">Voir</button>
+    </div>
+  </div>
+
+  <button class="ajouter">+ Ajouter un chantier</button>
+
+  <div class="nav">
+    <a href="#"><span>🏠</span>Home</a>
+    <a href="#"><span>📄</span>Page 2</a>
+    <a href="#"><span>⚙️</span>Settings</a>
+  </div>
+
+  <div class="voile"></div>
+  <div class="panneau">
+    <span class="fermer">✖</span>
+    <h3>Nouveau chantier</h3>
+    <input placeholder="Nom du chantier">
+    <input placeholder="Adresse">
+    <button class="valider">Valider</button>
+  </div>
+
+<script>
+  // le bouton change de couleur au relâchement, après un petit délai
+  document.querySelectorAll('.voir').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setTimeout(function () { b.classList.add('ok'); b.textContent = 'OK !'; }, 300);
+    });
+  });
+  var occupe = false;
+  var voile = document.querySelector('.voile');
+  var panneau = document.querySelector('.panneau');
+  function ouvrir() {
+    if (occupe) return;
+    occupe = true;
+    voile.style.display = 'block';
+    panneau.classList.add('ouvert');
+    setTimeout(function () { occupe = false; }, 700);
+  }
+  function fermer() {
+    if (occupe) return;
+    occupe = true;
+    panneau.classList.remove('ouvert');
+    setTimeout(function () { voile.style.display = 'none'; occupe = false; }, 700);
+  }
+  document.querySelector('.ajouter').addEventListener('click', ouvrir);
+  document.querySelector('.fermer').addEventListener('click', fermer);
+  voile.addEventListener('click', fermer);
+</script>
+</body>
+</html>

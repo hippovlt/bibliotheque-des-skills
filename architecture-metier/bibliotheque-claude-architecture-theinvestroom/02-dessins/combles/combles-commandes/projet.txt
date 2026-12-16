@@ -1,0 +1,10 @@
+Ma maison (exemple à remplacer par la tienne) : je veux aménager mes combles, aujourd'hui perdus.
+
+- Maison de plain-pied de 1982, rectangulaire : 10,40 m × 8,40 m hors tout. Murs extérieurs de 0,30 m.
+- Toit à deux pans, pente 40°, faîtage parallèle au grand côté (10,40 m). Pignons sur les petits côtés.
+- Charpente traditionnelle (pannes et chevrons), plancher des combles en béton, porteur.
+- Mur au-dessus du plancher des combles (jambette) : 0,60 m de haut, à l'intérieur.
+- Épaisseur de toiture une fois isolée (chevrons + isolant + plaque), mesurée perpendiculairement au rampant : 0,30 m.
+- Surface de plancher actuelle de la maison : 92 m². Terrain en zone urbaine (U) du PLU.
+- Je veux : deux chambres et une salle d'eau là-haut, et un escalier depuis le séjour.
+- Hauteur à monter du sol fini du rez-de-chaussée au sol fini des combles : 2,72 m.

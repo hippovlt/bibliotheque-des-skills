@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__TITRE__ · programme en blocs 3D</title>
+<style>
+  :root{--fond:#F1EDE4;--encre:#2A2622;--doux:#6F675D;--trait:#DDD6C8;--carte:#FBF9F4;--accent:#3E5C8A;--ok:#3D8A57;--ko:#B5483D}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:var(--fond);color:var(--encre);overflow:hidden;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  header{position:fixed;left:22px;top:18px;right:22px;pointer-events:none}
+  h1{margin:0;font-size:20px;font-weight:650;letter-spacing:-.01em;max-width:62%}
+  #kpi{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--doux)}
+  #kpi b{color:var(--encre);font-variant-numeric:tabular-nums}
+  #kpi .ok{color:var(--ok);font-weight:600}#kpi .ko{color:var(--ko);font-weight:600}
+  #outils{position:fixed;right:22px;top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:40%}
+  #outils button{padding:8px 14px;border-radius:999px;border:1px solid var(--trait);background:var(--carte);font-size:14px;font-weight:600;box-shadow:0 2px 10px rgba(42,38,34,.07)}
+  #outils button.on{background:var(--encre);color:#fff;border-color:var(--encre)}
+  #legende{position:fixed;left:22px;bottom:44px;padding:10px 12px;border-radius:12px;background:rgba(251,249,244,.92);border:1px solid var(--trait);font-size:13px;min-width:250px}
+  #legende .l{display:grid;grid-template-columns:14px 1fr auto auto;gap:8px;align-items:center;padding:3px 0}
+  #legende i{width:14px;height:14px;border-radius:3px;display:block}
+  #legende .su{font-variant-numeric:tabular-nums;color:var(--doux)}
+  #legende .niv{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--doux)}
+  #legende .niv button{border:1px solid var(--trait);background:var(--carte);border-radius:6px;width:22px;height:22px;padding:0;font-size:11px;line-height:1}
+  #legende .titre{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--doux);font-weight:600;margin-bottom:4px}
+  #fiche{position:fixed;right:22px;top:70px;width:320px;max-height:calc(100% - 130px);overflow:auto;padding:16px 18px;border-radius:14px;background:var(--carte);border:1px solid var(--trait);box-shadow:0 10px 30px rgba(42,38,34,.12);font-size:14px;line-height:1.35}
+  #fiche[hidden]{display:none}
+  #fiche h2{margin:0 26px 2px 0;font-size:18px;font-weight:650;line-height:1.2}
+  #fiche .ent{font-size:13px;color:var(--doux)}
+  #fiche .surf{margin:8px 0;font-size:30px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+  #fiche .surf small{font-size:14px;font-weight:600;margin-left:3px;color:var(--doux)}
+  #fiche dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 10px}
+  #fiche dt{color:var(--doux)}#fiche dd{margin:0}
+  #fermer{position:absolute;right:8px;top:8px;width:30px;height:30px;border:0;background:none;font-size:19px;color:var(--doux)}
+  footer{position:fixed;left:22px;right:22px;bottom:12px;font-size:12px;color:var(--doux);pointer-events:none}
+  .pin{position:fixed;left:0;top:0;padding:3px 8px;border-radius:6px;background:var(--encre);color:#fff;font-size:12px;font-weight:600;white-space:nowrap;pointer-events:none;transform:translate(-50%,-120%);transition:opacity .3s}
+  .pin small{font-weight:400;opacity:.8;margin-left:5px}
+  #erreur{position:fixed;left:24px;right:24px;top:45%;display:none;padding:18px;border-radius:12px;background:var(--carte);border:1px solid var(--trait);font-size:15px}
+  body.propre #outils,body.propre #legende,body.propre footer{display:none}
+  @media (max-width:760px){h1{font-size:16px;max-width:100%}#outils{top:auto;bottom:40px;right:12px;max-width:none}#legende{display:none}#fiche{left:12px;right:12px;width:auto;top:auto;bottom:90px;max-height:45%}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+            "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header><h1 id="titre"></h1><div id="kpi"></div></header>
+<div id="outils">
+  <button id="b-mode" type="button">Empiler</button>
+  <button id="b-circ" type="button">Circulations</button>
+  <button id="b-liens" type="button">Liaisons</button>
+  <button id="b-ext" type="button" class="on">Extérieurs</button>
+</div>
+<div id="legende"></div>
+<aside id="fiche" hidden aria-live="polite"><button id="fermer" type="button" aria-label="Fermer">×</button><div id="f"></div></aside>
+<footer id="pied"></footer>
+<div id="erreur"></div>
+<script>
+  window.__echec = (m) => { const e = document.getElementById("erreur"); e.style.display = "block"; e.textContent = m; };
+  window.addEventListener("error", (ev) => { if (ev.target && ev.target.tagName === "SCRIPT") window.__echec("Three.js n'a pas pu se charger : vérifie ta connexion, puis recharge la page."); }, true);
+  setTimeout(() => { if (!window.__pret) window.__echec("La 3D ne s'affiche pas. Ouvre ce fichier dans Chrome, Edge, Safari ou Firefox, avec une connexion internet."); }, 15000);
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const DATA = /*__DONNEES__*/null;
+const P = new URLSearchParams(location.search);
+if (P.has("propre")) document.body.classList.add("propre");
+const fmt = (x, d = 0) => Number(x).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const H = Number(P.get("h")) || DATA.hauteur;           // hauteur de lecture, identique pour tous les blocs
+const ENT = new Map(DATA.entites.map((e, i) => [e.id, { ...e, i, niv: Number.isInteger(e.niveau) ? e.niveau : 0 }]));
+
+/* ---------- Blocs : un par local (ou par local répété), surface réelle ---------- */
+const BLOCS = [];
+for (const l of DATA.locaux) {
+  if (!(l.su > 0)) continue;
+  let n = l.blocs ?? ((Number.isInteger(l.nombre) && l.nombre >= 1 && l.unitaire >= 4) ? l.nombre : 1);
+  const a = l.su / n;
+  for (let k = 0; k < n; k++) {
+    const r = a > 90 ? 1.5 : 1.0;                     // les grandes salles un peu allongées, pour la lecture seulement
+    const w = Math.sqrt(a * r), d = a / w;
+    BLOCS.push({ l, k, n, a, w, d, ext: !!l.exterieur, ent: l.entite });
+  }
+}
+
+/* ---------- Scène ---------- */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xF1EDE4);
+const camera = new THREE.PerspectiveCamera(28, 1, 1, 3000);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.maxPolarAngle = 1.45;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d0bf, 1.6));
+const soleil = new THREE.DirectionalLight(0xfff1dd, 2.2);
+soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); soleil.shadow.bias = -0.0005; soleil.shadow.normalBias = 0.05;
+scene.add(soleil, soleil.target);
+const sol = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.16 }));
+sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
+
+const geo = new THREE.BoxGeometry(1, 1, 1);
+const contour = new THREE.EdgesGeometry(geo);
+for (const b of BLOCS) {
+  const c = new THREE.Color(ENT.get(b.ent).couleur);
+  const mat = new THREE.MeshStandardMaterial({ color: b.ext ? c.clone().lerp(new THREE.Color(0xffffff), 0.55) : c, roughness: 0.9 });
+  const m = new THREE.Mesh(geo, mat);
+  const h = b.ext ? 0.15 : H;
+  m.scale.set(b.w, h, b.d);
+  m.castShadow = !b.ext; m.receiveShadow = true;
+  m.add(new THREE.LineSegments(contour, new THREE.LineBasicMaterial({ color: 0x2A2622, transparent: true, opacity: 0.35 })));
+  m.userData.b = b; b.m = m; b.h = h;
+  scene.add(m);
+}
+
+/* ---------- Mise en page : programme éclaté (par entité) ou masse empilée (par niveau) ---------- */
+function etagere(liste, largeur, jeu) {            // range des rectangles en rangées, les plus grands d'abord
+  const tri = [...liste].sort((p, q) => q.a - p.a);
+  let x = 0, z = 0, rang = 0, W = 0;
+  const pos = new Map();
+  for (const b of tri) {
+    if (x > 0 && x + b.w > largeur) { x = 0; z += rang + jeu; rang = 0; }
+    pos.set(b, [x + b.w / 2, z + b.d / 2]);
+    x += b.w + jeu; rang = Math.max(rang, b.d); W = Math.max(W, x - jeu);
+  }
+  return { pos, W, D: z + rang };
+}
+const GHOSTS = [];
+function disposer(mode) {
+  const cible = new Map(), labels = [], ghosts = [];
+  const ext = BLOCS.filter(b => b.ext), int = BLOCS.filter(b => !b.ext);
+  if (mode === "eclate") {
+    // chaque entité devient un îlot (ses locaux, puis ses extérieurs derrière), et les îlots sont rangés en grille
+    const ilots = [];
+    for (const e of ENT.values()) {
+      const mes = int.filter(b => b.ent === e.id), dehors = ext.filter(b => b.ent === e.id);
+      if (!mes.length && !dehors.length) continue;
+      const A = mes.reduce((s, b) => s + b.a, 0);
+      const lg = Math.max(Math.sqrt(A) * 1.35, ...mes.map(b => b.w), 12);
+      const r = etagere(mes, lg, 1.2);
+      const pos = new Map(r.pos); let W = r.W, D = r.D;
+      if (dehors.length) {
+        const re = etagere(dehors, Math.max(lg, ...dehors.map(b => b.w)), 1.2);
+        for (const [b, [x, z]] of re.pos) pos.set(b, [x, r.D + 5 + z]);
+        W = Math.max(W, re.W); D = r.D + 5 + re.D;
+      }
+      ilots.push({ e, pos, W, D, A, w: W, d: D, a: W * D });
+    }
+    const aire = ilots.reduce((s, i) => s + (i.W + 9) * (i.D + 9), 0);
+    const lgGrille = Math.max(Math.sqrt(aire) * (innerWidth < innerHeight ? 0.9 : 1.5), ...ilots.map(i => i.W));
+    let x0 = 0, z0 = 0, rang = 0;
+    for (const il of ilots) {                        // dans l'ordre du programme, pour que la lecture suive le tableau
+      if (x0 > 0 && x0 + il.W > lgGrille) { x0 = 0; z0 += rang + 9; rang = 0; }
+      for (const [b, [x, z]] of il.pos) cible.set(b, [x0 + x, b.h / 2, z0 + z]);
+      if (il.A) labels.push({ e: il.e, x: x0 + Math.min(il.W, Math.sqrt(il.A) * 1.35) / 2, y: H + 1, z: z0, su: il.A });
+      x0 += il.W + 9; rang = Math.max(rang, il.D);
+    }
+  } else {
+    // chaque niveau : entités en grappes compactes rangées en grille ; circulations en bande blanche ; extérieurs à côté
+    const niveaux = new Map();
+    for (const e of ENT.values()) { if (!niveaux.has(e.niv)) niveaux.set(e.niv, []); niveaux.get(e.niv).push(e); }
+    const grappes = new Map();
+    for (const [n, es] of niveaux) for (const e of es) {
+      const mes = int.filter(b => b.ent === e.id);
+      if (!mes.length) continue;
+      const A = mes.reduce((s, b) => s + b.a, 0);
+      const r = etagere(mes, Math.max(Math.sqrt(A) * 1.1, ...mes.map(b => b.w)), 0.25);
+      let W = r.W, g = null;
+      if (DATA.coef) { const aire = A * (DATA.coef.valeur - 1); g = { dx: r.W + 0.25, w: aire / r.D, d: r.D, aire }; W += 0.25 + g.w; }
+      if (!grappes.has(n)) grappes.set(n, []);
+      grappes.get(n).push({ e, r, W, D: r.D, g, A });
+    }
+    const ns = [...grappes.keys()].sort((a, b) => a - b);
+    const ref = grappes.get(ns[0]) || [];
+    const lgCible = Math.sqrt(ref.reduce((s, g) => s + g.W * g.D, 0)) * 1.15 || 20;
+    const dims = new Map();
+    for (const n of ns) {
+      let x0 = 0, z0 = 0, rang = 0, Wn = 0;
+      for (const g of grappes.get(n)) {
+        if (x0 > 0 && x0 + g.W > Math.max(lgCible, g.W)) { x0 = 0; z0 += rang + 0.5; rang = 0; }
+        g.x = x0; g.z = z0; x0 += g.W + 0.5; rang = Math.max(rang, g.D); Wn = Math.max(Wn, x0 - 0.5);
+      }
+      dims.set(n, [Wn, z0 + rang]);
+    }
+    const Wm = Math.max(...[...dims.values()].map(v => v[0]), 10), Dm = Math.max(...[...dims.values()].map(v => v[1]), 10);
+    for (const n of ns) {
+      const dx = (Wm - dims.get(n)[0]) / 2, dz = (Dm - dims.get(n)[1]) / 2;
+      for (const g of grappes.get(n)) {
+        const X = dx + g.x, Z = dz + g.z;
+        for (const [b, [x, z]] of g.r.pos) cible.set(b, [X + x, n * H + b.h / 2, Z + z]);
+        if (g.g) ghosts.push({ x: X + g.g.dx + g.g.w / 2, y: n * H + H / 2, z: Z + g.g.d / 2, w: g.g.w, d: g.g.d, e: g.e, g: g.g.aire });
+        labels.push({ e: g.e, x: X + g.r.W / 2, y: (n + 1) * H + 0.6, z: Z + g.r.D / 2, su: g.A });
+      }
+    }
+    if (ext.length) {
+      const aireE = ext.reduce((s, b) => s + b.a, 0);
+      const re = etagere(ext, Math.max(Math.sqrt(aireE) * 1.1, ...ext.map(b => b.w)), 1.5);
+      const ox = Wm / 2 - re.W / 2 + Dm / 2 + 6 + re.D / 2;
+      for (const [b, [x, z]] of re.pos) cible.set(b, [ox + x, b.h / 2, Dm + 6 + z]);
+    }
+  }
+  // recentrer
+  const xs = [...cible.values()];
+  const cx = (Math.min(...xs.map(p => p[0])) + Math.max(...xs.map(p => p[0]))) / 2;
+  const cz = (Math.min(...xs.map(p => p[2])) + Math.max(...xs.map(p => p[2]))) / 2;
+  for (const p of cible.values()) { p[0] -= cx; p[2] -= cz; }
+  for (const l of labels) { l.x -= cx; l.z -= cz; }
+  for (const g of ghosts) { g.x -= cx; g.z -= cz; }
+  return { cible, labels, ghosts };
+}
+
+/* ---------- Circulations (fantômes), liaisons, étiquettes ---------- */
+const matGhost = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.45, roughness: 1 });
+function poserGhosts(ghosts) {
+  for (const m of GHOSTS) scene.remove(m);
+  GHOSTS.length = 0;
+  for (const g of ghosts) {
+    const m = new THREE.Mesh(geo, matGhost);
+    m.scale.set(g.w, H, g.d); m.position.set(g.x, g.y, g.z);
+    m.add(new THREE.LineSegments(contour, new THREE.LineBasicMaterial({ color: 0x2A2622, transparent: true, opacity: 0.25 })));
+    m.userData.ghost = g; m.visible = etat.circ && etat.mode === "empile";
+    scene.add(m); GHOSTS.push(m);
+  }
+}
+const LIENS = [];
+for (const b of BLOCS) {
+  if (b.k !== 0) continue;
+  for (const li of b.l.liaisons || []) {
+    const code = typeof li === "string" ? li : li.vers;
+    const cands = BLOCS.filter(o => o.k === 0 && o.l.code === code && o !== b);
+    const o = cands.find(c => c.ent === b.ent) || cands[0];
+    if (!o || LIENS.some(L => (L.a === o && L.b === b))) continue;
+    const g = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 24 }, () => new THREE.Vector3()));
+    const line = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x2A2622 }));
+    line.visible = false; scene.add(line);
+    LIENS.push({ a: b, b: o, line });
+  }
+}
+function majLiens() {
+  for (const L of LIENS) {
+    const p = L.a.m.position, q = L.b.m.position;
+    const A = new THREE.Vector3(p.x, p.y + L.a.h / 2, p.z), B = new THREE.Vector3(q.x, q.y + L.b.h / 2, q.z);
+    const M = A.clone().add(B).multiplyScalar(0.5); M.y += 3 + A.distanceTo(B) * 0.25;
+    L.line.geometry.setFromPoints(new THREE.QuadraticBezierCurve3(A, M, B).getPoints(23));
+    L.line.visible = etat.liens;
+  }
+}
+const pins = [];
+function poserLabels(labels) {
+  for (const p of pins) p.el.remove();
+  pins.length = 0;
+  for (const l of labels) {
+    const el = document.createElement("div"); el.className = "pin";
+    el.innerHTML = `${l.e.nom}<small>${fmt(l.su)} m²</small>`;
+    el.style.background = l.e.couleur; el.style.color = "#1d1b18";
+    document.body.appendChild(el); pins.push({ el, v: new THREE.Vector3(l.x, l.y, l.z) });
+  }
+}
+
+/* ---------- Interface ---------- */
+const etat = { mode: P.get("mode") === "empile" ? "empile" : "eclate", circ: !!DATA.coef, liens: P.has("liens"), ext: true };
+document.getElementById("titre").textContent = DATA.projet.nom;
+const suInt = BLOCS.filter(b => !b.ext).reduce((s, b) => s + b.a, 0);
+const suExt = BLOCS.filter(b => b.ext).reduce((s, b) => s + b.a, 0);
+const nOk = DATA.totaux.filter(t => t.ok).length;
+document.getElementById("kpi").innerHTML =
+  `<span>Surface utile <b>${fmt(suInt, 0)} m²</b></span>` +
+  (suExt ? `<span>Extérieurs <b>${fmt(suExt, 0)} m²</b></span>` : "") +
+  (DATA.coef ? `<span>SDO ×${fmt(DATA.coef.valeur, 2)} <b>${fmt(suInt * DATA.coef.valeur, 0)} m²</b> ${DATA.coef.statut === "programme" ? "" : "(hypothèse)"}</span>` : "") +
+  `<span>${BLOCS.filter(b => !b.ext).length} locaux</span>` +
+  (DATA.totaux.length ? `<span class="${nOk === DATA.totaux.length ? "ok" : "ko"}">${nOk}/${DATA.totaux.length} totaux du programme retrouvés</span>` : "");
+document.getElementById("pied").textContent = `Surfaces du programme à l'échelle (${DATA.projet.document || "programme"}). Formes et hauteur (${fmt(H, 1)} m) indicatives : c'est une lecture du programme, pas un projet.`;
+
+function legende() {
+  const L = document.getElementById("legende");
+  L.innerHTML = `<div class="titre">Entités · niveau dans la vue empilée</div>`;
+  for (const e of ENT.values()) {
+    const A = BLOCS.filter(b => !b.ext && b.ent === e.id).reduce((s, b) => s + b.a, 0);
+    if (!A) continue;
+    const d = document.createElement("div"); d.className = "l";
+    d.title = e.niveau_source || (e.niveau_statut === "libre" ? "Niveau libre dans le programme" : "");
+    d.innerHTML = `<i style="background:${e.couleur}"></i><span>${e.nom}</span><span class="su">${fmt(A)} m²</span>
+      <span class="niv"><button data-d="-1" aria-label="Descendre">▼</button><span>${e.niv === 0 ? "RDC" : "R+" + e.niv}${e.niveau_statut && e.niveau_statut !== "libre" ? "*" : ""}</span><button data-d="1" aria-label="Monter">▲</button></span>`;
+    d.querySelectorAll("button").forEach(bt => bt.onclick = () => { e.niv = Math.max(0, e.niv + Number(bt.dataset.d)); legende(); if (etat.mode !== "empile") etat.mode = "empile"; appliquer(); });
+    L.appendChild(d);
+  }
+  const n = document.createElement("div"); n.style.cssText = "font-size:11px;color:var(--doux);margin-top:4px";
+  n.textContent = "* niveau demandé par le programme (survole pour la source)"; L.appendChild(n);
+}
+
+let anim = null;
+function appliquer(instant = false) {
+  const { cible, labels, ghosts } = disposer(etat.mode);
+  document.getElementById("b-mode").textContent = etat.mode === "empile" ? "Éclater" : "Empiler";
+  document.getElementById("b-circ").classList.toggle("on", etat.circ);
+  document.getElementById("b-circ").style.display = DATA.coef ? "" : "none";
+  for (const b of BLOCS) b.m.visible = !b.ext || etat.ext;
+  const depart = new Map(BLOCS.map(b => [b, b.m.position.clone()]));
+  const ordre = [...BLOCS].sort((p, q) => (cible.get(p)[1] - cible.get(q)[1]) || (p.a - q.a));
+  anim = { t0: performance.now(), depart, cible, ordre, dur: instant ? 0 : 1100, pas: instant ? 0 : Math.min(18, 900 / BLOCS.length) };
+  poserGhosts(ghosts); for (const g of GHOSTS) g.visible = false;
+  poserLabels(labels);
+  cadrer(cible, instant);
+}
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function avancer(now) {
+  if (!anim) return;
+  let fini = true;
+  anim.ordre.forEach((b, i) => {
+    const t = anim.dur ? Math.min(1, Math.max(0, (now - anim.t0 - i * anim.pas) / anim.dur)) : 1;
+    if (t < 1) fini = false;
+    const a = anim.depart.get(b), c = anim.cible.get(b), k = ease(t);
+    b.m.position.set(a.x + (c[0] - a.x) * k, a.y + (c[1] - a.y) * k + Math.sin(Math.PI * k) * (anim.dur ? 4 : 0), a.z + (c[2] - a.z) * k);
+  });
+  if (fini) { anim = null; for (const g of GHOSTS) g.visible = etat.circ && etat.mode === "empile"; }
+}
+let vise = null;
+function cadrer(cible, instant) {
+  // boîte englobante des positions finales, puis recul de la caméra jusqu'à ce que tout tienne dans l'écran
+  const box = new THREE.Box3(), coins = [];
+  for (const [b, p] of cible) {
+    if (b.ext && !etat.ext) continue;
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+      const c = new THREE.Vector3(p[0] + sx * b.w / 2, p[1] + sy * b.h / 2, p[2] + sz * b.d / 2);
+      coins.push(c); box.expandByPoint(c);
+    }
+  }
+  const dir = new THREE.Vector3(1, 0.95, 1).normalize();   // axe proche de l'isométrique, comme les images
+  const centre = box.getCenter(new THREE.Vector3());
+  const cam = camera.clone();
+  let dist = box.getSize(new THREE.Vector3()).length() * 1.2;
+  const portrait = innerWidth < innerHeight;
+  const marge = portrait ? 0.80 : 0.86;     // part de l'écran occupée, laisse la place au titre et à la légende
+  for (let i = 0; i < 8; i++) {
+    cam.position.copy(centre).addScaledVector(dir, dist); cam.lookAt(centre); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const c of coins) { const v = c.clone().project(cam); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
+    // recentrer sur ce qui est vraiment dessiné, puis ajuster la distance
+    const mil = new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2, 0.5).unproject(cam);
+    const surAxe = mil.sub(cam.position).normalize().multiplyScalar(dist).add(cam.position);
+    centre.copy(surAxe);
+    dist *= Math.max(0.4, Math.max((x1 - x0) / 2, (y1 - y0) / 2) / marge);
+  }
+  vise = { pos: centre.clone().addScaledVector(dir, dist), tgt: centre };
+  if (instant) { camera.position.copy(vise.pos); controls.target.copy(vise.tgt); camera.lookAt(centre); vise = null; }
+  const R = box.getSize(new THREE.Vector3()).length() / 2 + 5;
+  soleil.position.set(centre.x + R * 0.6, R * 1.4, centre.z + R * 0.9);
+  soleil.target.position.copy(centre);
+  Object.assign(soleil.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: R * 4 });
+  soleil.shadow.camera.updateProjectionMatrix();
+}
+
+document.getElementById("b-mode").onclick = () => { etat.mode = etat.mode === "empile" ? "eclate" : "empile"; appliquer(); };
+document.getElementById("b-circ").onclick = () => { etat.circ = !etat.circ; appliquer(); };
+document.getElementById("b-liens").onclick = (e) => { etat.liens = !etat.liens; e.target.classList.toggle("on", etat.liens); };
+document.getElementById("b-ext").onclick = (e) => { etat.ext = !etat.ext; e.target.classList.toggle("on", etat.ext); appliquer(); };
+document.getElementById("b-liens").classList.toggle("on", etat.liens);
+
+/* ---------- Fiche au clic ---------- */
+const ray = new THREE.Raycaster(), souris = new THREE.Vector2();
+let choisi = null;
+renderer.domElement.addEventListener("pointerdown", e => { souris.down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener("pointerup", e => {
+  if (!souris.down || Math.hypot(e.clientX - souris.down[0], e.clientY - souris.down[1]) > 5) return;
+  souris.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1);
+  ray.setFromCamera(souris, camera);
+  const hit = ray.intersectObjects([...BLOCS.filter(b => b.m.visible).map(b => b.m), ...GHOSTS.filter(g => g.visible)], false)[0];
+  ouvrir(hit ? hit.object : null);
+});
+const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+function ouvrir(m) {
+  if (choisi) for (const b of BLOCS) if (b.l === choisi) b.m.material.emissive?.setHex(0);
+  const F = document.getElementById("fiche");
+  if (!m) { F.hidden = true; choisi = null; return; }
+  if (m.userData.ghost) {
+    const g = m.userData.ghost;
+    document.getElementById("f").innerHTML = `<h2>Circulations et locaux techniques</h2><div class="ent">${esc(g.e.nom)}</div>
+      <div class="surf">${fmt(g.g)}<small>m²</small></div><dl><dt>Calcul</dt><dd>SU × (${fmt(DATA.coef.valeur, 2)} − 1)</dd><dt>Source</dt><dd>${esc(DATA.coef.source)}${DATA.coef.statut === "programme" ? "" : " · hypothèse"}</dd></dl>`;
+    F.hidden = false; return;
+  }
+  const l = m.userData.b.l; choisi = l;
+  for (const b of BLOCS) if (b.l === l) b.m.material.emissive?.setHex(0x333333);
+  const e = ENT.get(l.entite);
+  const liens = (l.liaisons || []).map(x => typeof x === "string" ? x : x.vers + (x.note ? ` (${x.note})` : "")).join(", ");
+  document.getElementById("f").innerHTML = `<h2>${esc(l.nom)}</h2><div class="ent"><span style="color:${e.couleur}">■</span> ${esc(e.nom)}${l.groupe ? " · " + esc(l.groupe) : ""}${l.code ? " · fiche " + esc(l.code) : ""}</div>
+    <div class="surf">${fmt(l.su, l.su % 1 ? 2 : 0)}<small>m²${l.nombre > 1 && Number.isInteger(l.nombre) ? ` · ${l.nombre} × ${fmt(l.unitaire, l.unitaire % 1 ? 2 : 0)} m²` : ""}</small></div>
+    <dl>${l.regle ? `<dt>Règle</dt><dd>${esc(l.regle)}</dd>` : ""}${l.exigences ? `<dt>Exigences</dt><dd>${esc(l.exigences)}</dd>` : ""}
+    ${liens ? `<dt>Liaisons</dt><dd>${esc(liens)}</dd>` : ""}<dt>Niveau</dt><dd>${e.niveau_statut === "libre" ? "libre" : esc(e.niveau_source || "")}</dd>
+    <dt>Source</dt><dd>page ${esc(l.page)}</dd></dl>`;
+  F.hidden = false;
+}
+document.getElementById("fermer").onclick = () => ouvrir(null);
+
+/* ---------- Boucle ---------- */
+function taille() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener("resize", taille); taille();
+legende();
+// départ : tous les blocs posés en vrac au centre, puis ils rejoignent leur place
+for (const b of BLOCS) b.m.position.set((Math.random() - .5) * 6, 40 + Math.random() * 20, (Math.random() - .5) * 6);
+appliquer(P.has("instant"));
+if (P.has("instant")) { anim && avancer(performance.now() + 1e6); }
+if (P.has("auto")) setInterval(() => { etat.mode = etat.mode === "empile" ? "eclate" : "empile"; appliquer(); }, Number(P.get("auto")) || 4500);
+controls.autoRotate = P.has("tourne"); controls.autoRotateSpeed = 0.6;
+const v = new THREE.Vector3();
+renderer.setAnimationLoop(now => {
+  avancer(now);
+  if (vise) { camera.position.lerp(vise.pos, 0.08); controls.target.lerp(vise.tgt, 0.08); if (camera.position.distanceTo(vise.pos) < 0.5) vise = null; }
+  controls.update();
+  majLiens();
+  for (const p of pins) {
+    v.copy(p.v).project(camera);
+    p.el.style.left = ((v.x + 1) / 2 * innerWidth) + "px"; p.el.style.top = ((1 - v.y) / 2 * innerHeight) + "px";
+    p.el.style.opacity = anim ? 0 : 1;
+  }
+  renderer.render(scene, camera);
+});
+window.__pret = true;
+</script>
+</body>
+</html>

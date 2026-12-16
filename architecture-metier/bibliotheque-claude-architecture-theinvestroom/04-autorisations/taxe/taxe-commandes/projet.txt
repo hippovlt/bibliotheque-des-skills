@@ -1,0 +1,8 @@
+Mon projet (exemple à remplacer par le tien) : j'agrandis ma maison et j'aménage le jardin. Combien je vais payer de taxe ?
+
+- Maison existante : de plain-pied, c'est le bâtiment résidentiel de la parcelle dans la BD TOPO. C'est ma résidence principale. Surface de plancher existante : 62 m². L'annexe accolée existante est conservée telle quelle (rien n'y change).
+- Extension : accolée à la façade sud de la maison, à partir de l'angle sud-ouest, 6,00 m le long de la façade × 4,00 m vers le sud (24,00 m² d'emprise au sol, murs de 0,30 m), hauteur sous plafond 2,50 m, close et couverte, habitable.
+- Piscine : bassin enterré de 8,00 × 4,00 m (32 m² de bassin), non couverte, dans le jardin au fond de la parcelle, à au moins 3 m des limites.
+- Abri de jardin : 3,00 × 3,00 m (9 m²), fermé, en bois, 2,20 m sous plafond, dans l'angle du fond le plus éloigné de la maison.
+- Une place de stationnement extérieure non couverte, de 2,50 × 5,00 m, le long de la rue.
+- Tout sera déposé en une seule demande cette année.

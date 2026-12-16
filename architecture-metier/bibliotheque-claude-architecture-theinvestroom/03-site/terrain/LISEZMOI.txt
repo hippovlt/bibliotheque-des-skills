@@ -1,0 +1,10 @@
+Kit TERRAIN (the.invest.room, 6 novembre 2026)
+
+1. Il te faut Claude Code, Python 3 (avec Pillow) et un accès internet. Pour les images : Chrome ou Edge.
+2. Ouvre Claude Code dans ce dossier (le dossier .claude/skills contient les 3 skills : terrain, terrain-volume, capacite-parcelle).
+3. Colle le texte de ton annonce dans annonce.txt (garde au moins la commune, la rue et la surface), puis tape :
+      /terrain annonce.txt
+   Il retrouve la parcelle, lit la zone et le règlement, et s'arrête sur « 0 m² » si le terrain est en zone N, A ou en espace boisé classé.
+4. Puis : /terrain-volume terrain-<commune>-<parcelle>/
+   Il dessine le volume maximum, les images et la fiche verdict (m² de plancher, prix au m² constructible).
+Le dossier exemples/ contient les sorties réelles de nos tests sur deux annonces d'exemple inventées (Palaiseau).

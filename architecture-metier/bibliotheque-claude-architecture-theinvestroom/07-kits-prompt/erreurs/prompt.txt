@@ -1,0 +1,10 @@
+Voici le plan de mon logement : plan-duplex.png. Passe-le à la check-list jointe (check-list-20.md) et trouve toutes les erreurs avant mon rendu.
+- Lis vraiment le plan : cotes, largeurs de portes, échelle, mobilier, symboles de la légende. Mesure ce qui n'est pas coté à l'échelle (l'image fait 2160 × 2400 px ; tu peux analyser les pixels avec Python pour placer les éléments).
+- Pour chaque contrôle, réponds ✅, ❌ ou ?, avec le chiffre que tu mesures sur le plan et le chiffre exigé.
+- Écris le résultat dans erreurs.md : d'abord le nombre d'erreurs trouvées en une ligne, puis une ligne par erreur (numérotée, du plus grave au moins grave), puis les 20 contrôles.
+
+Ensuite, dessine deux fichiers :
+1. controle.svg, de 2160 × 2400 : le plan tel quel en fond (<image href="plan-duplex.png">), et sur chaque erreur un cercle rouge épais avec son numéro dans une pastille rouge et, à côté, une étiquette courte de 6 mots au plus avec le chiffre trouvé (ex. « Couloir 0,80 m < 0,90 »). Les cercles doivent tomber exactement sur l'élément fautif.
+2. check-list.svg, de 1080 × 1350, fond crème : les 20 contrôles sur une planche à garder, une ligne chacun avec ✅, ❌ ou ?, le chiffre trouvé et la règle en tout petit, et en haut le total d'erreurs en grand.
+
+Termine en me disant ce que tu as supposé et ce que tu n'as pas pu vérifier sur ce plan.

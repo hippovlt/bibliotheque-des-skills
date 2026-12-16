@@ -19,3 +19,7 @@
 | [blender-mcp-integration](./blender-mcp-integration/SKILL.md) | MIT |
 | [blender-modeling-workflow](./blender-modeling-workflow/SKILL.md) | MIT |
 | [blender-rendering-workflow](./blender-rendering-workflow/SKILL.md) | MIT |
+
+## Kits d’architecture
+
+- [Commandes et ressources the.invest.room](./bibliotheque-claude-architecture-theinvestroom/README.md)
