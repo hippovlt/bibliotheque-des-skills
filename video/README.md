@@ -70,3 +70,4 @@
 | [hyperframes-cli](./hyperframes-cli/SKILL.md) | Apache-2.0 |
 | [remotion-to-hyperframes](./remotion-to-hyperframes/SKILL.md) | Apache-2.0 |
 | [reverse-any-video](./reverse-any-video/SKILL.md) | Apache-2.0 |
+| [hyperframes](./hyperframes/SKILL.md) | Apache-2.0 |
