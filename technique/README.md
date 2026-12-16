@@ -92,3 +92,7 @@
 | [blender-compositing](./blender-compositing/SKILL.md) | MIT |
 | [blender-core](./blender-core/SKILL.md) | MIT |
 | [blender-gaussian-splats](./blender-gaussian-splats/SKILL.md) | MIT |
+| [blender-workflow-recipes](./blender-workflow-recipes/SKILL.md) | MIT |
+| [blender-time-of-day](./blender-time-of-day/SKILL.md) | MIT |
+| [blender-texturing](./blender-texturing/SKILL.md) | MIT |
+| [scenario-blender](./scenario-blender/SKILL.md) | MIT |

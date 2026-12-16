@@ -16,3 +16,5 @@
 | [scenario-thumbnails](./scenario-thumbnails/SKILL.md) | MIT |
 | [scenario-game-ua-ads](./scenario-game-ua-ads/SKILL.md) | MIT |
 | [scenario-ugc](./scenario-ugc/SKILL.md) | MIT |
+| [insta-audit](./insta-audit/SKILL.md) | MIT |
+| [gauthier-thiry-leadfactory-free-skills](./gauthier-thiry-leadfactory-free-skills/SKILL.md) | MIT |

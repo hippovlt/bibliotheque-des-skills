@@ -65,3 +65,6 @@
 | [remotion-best-practices](./remotion-best-practices/SKILL.md) | MIT |
 | [remotion-maps](./remotion-maps/SKILL.md) | MIT |
 | [remotion-markup](./remotion-markup/SKILL.md) | MIT |
+| [outliers](./outliers/SKILL.md) | MIT |
+| [publish](./publish/SKILL.md) | MIT |
+| [hyperframes-cli](./hyperframes-cli/SKILL.md) | Apache-2.0 |
