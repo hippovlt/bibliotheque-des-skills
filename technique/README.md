@@ -60,3 +60,13 @@
 | [scenario-side-view-game-kit](./scenario-side-view-game-kit/SKILL.md) | MIT |
 | [scenario-sprite-animation](./scenario-sprite-animation/SKILL.md) | MIT |
 | [scenario-zbrush-stylized](./scenario-zbrush-stylized/SKILL.md) | MIT |
+| [scenario-blender-animation](./scenario-blender-animation/SKILL.md) | MIT |
+| [scenario-blender-expert](./scenario-blender-expert/SKILL.md) | MIT |
+| [scenario-blender-lighting-rendering](./scenario-blender-lighting-rendering/SKILL.md) | MIT |
+| [scenario-blender-uv-baking](./scenario-blender-uv-baking/SKILL.md) | MIT |
+| [scenario-maya-animation](./scenario-maya-animation/SKILL.md) | MIT |
+| [scenario-maya-fx](./scenario-maya-fx/SKILL.md) | MIT |
+| [scenario-maya-lookdev](./scenario-maya-lookdev/SKILL.md) | MIT |
+| [scenario-maya-modeling](./scenario-maya-modeling/SKILL.md) | MIT |
+| [scenario-zbrush-paint-render](./scenario-zbrush-paint-render/SKILL.md) | MIT |
+| [scenario-zbrush-sculpting](./scenario-zbrush-sculpting/SKILL.md) | MIT |
