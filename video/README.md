@@ -44,3 +44,10 @@
 | [slideshow](./slideshow/SKILL.md) | Apache-2.0 |
 | [scenario-fan-cam](./scenario-fan-cam/SKILL.md) | MIT |
 | [scenario-grok-imagine-video](./scenario-grok-imagine-video/SKILL.md) | MIT |
+| [hook-master](./hook-master/SKILL.md) | MIT |
+| [niche-tuner](./niche-tuner/SKILL.md) | MIT |
+| [the-council](./the-council/SKILL.md) | MIT |
+| [viral-scout](./viral-scout/SKILL.md) | MIT |
+| [scriptwriting-gates](./scriptwriting-gates/SKILL.md) | MIT |
+| [hyperframes-registry](./hyperframes-registry/SKILL.md) | Apache-2.0 |
+| [style-sampling](./style-sampling/SKILL.md) | Apache-2.0 |

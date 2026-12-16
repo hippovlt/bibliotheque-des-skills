@@ -36,3 +36,4 @@
 | [scenario-grok-imagine-image](./scenario-grok-imagine-image/SKILL.md) | MIT |
 | [scenario-identity-library](./scenario-identity-library/SKILL.md) | MIT |
 | [scenario-model-training](./scenario-model-training/SKILL.md) | MIT |
+| [figma](./figma/SKILL.md) | Apache-2.0 |
