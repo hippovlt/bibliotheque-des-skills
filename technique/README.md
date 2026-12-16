@@ -96,3 +96,15 @@
 | [blender-time-of-day](./blender-time-of-day/SKILL.md) | MIT |
 | [blender-texturing](./blender-texturing/SKILL.md) | MIT |
 | [scenario-blender](./scenario-blender/SKILL.md) | MIT |
+| [scenario-godot-2d](./scenario-godot-2d/SKILL.md) | MIT |
+| [scenario-godot-3d-world](./scenario-godot-3d-world/SKILL.md) | MIT |
+| [scenario-godot-animation](./scenario-godot-animation/SKILL.md) | MIT |
+| [scenario-godot-architecture](./scenario-godot-architecture/SKILL.md) | MIT |
+| [scenario-godot-audio](./scenario-godot-audio/SKILL.md) | MIT |
+| [scenario-godot-gameplay](./scenario-godot-gameplay/SKILL.md) | MIT |
+| [scenario-godot-multiplayer](./scenario-godot-multiplayer/SKILL.md) | MIT |
+| [scenario-godot-performance-export](./scenario-godot-performance-export/SKILL.md) | MIT |
+| [scenario-godot-rendering-lighting](./scenario-godot-rendering-lighting/SKILL.md) | MIT |
+| [scenario-godot-shaders](./scenario-godot-shaders/SKILL.md) | MIT |
+| [scenario-godot-ui](./scenario-godot-ui/SKILL.md) | MIT |
+| [scenario-godot-vfx](./scenario-godot-vfx/SKILL.md) | MIT |
