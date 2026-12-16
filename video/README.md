@@ -75,3 +75,5 @@
 | [animations-html](./animations-html/SKILL.md) | Non indiquée par la source |
 | [zooms-progressifs](./zooms-progressifs/SKILL.md) | Non indiquée par la source |
 | [zooms-secs](./zooms-secs/SKILL.md) | Non indiquée par la source |
+| [scenario-kinetic-film](./scenario-kinetic-film/SKILL.md) | MIT |
+| [scenario-kinetic-music-video](./scenario-kinetic-music-video/SKILL.md) | MIT |
