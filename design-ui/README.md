@@ -37,3 +37,4 @@
 | [scenario-identity-library](./scenario-identity-library/SKILL.md) | MIT |
 | [scenario-model-training](./scenario-model-training/SKILL.md) | MIT |
 | [figma](./figma/SKILL.md) | Apache-2.0 |
+| [anatomy](./anatomy/SKILL.md) | MIT |
