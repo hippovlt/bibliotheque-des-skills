@@ -78,3 +78,4 @@
 | [scenario-kinetic-film](./scenario-kinetic-film/SKILL.md) | MIT |
 | [scenario-kinetic-music-video](./scenario-kinetic-music-video/SKILL.md) | MIT |
 | [lemo-opuscar](./lemo-opuscar/SKILL.md) | CC BY-NC 4.0 / MIT |
+| [qualitycut](./qualitycut/SKILL.md) | Non indiquée par la source |

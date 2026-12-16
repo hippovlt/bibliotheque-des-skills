@@ -1,0 +1,6 @@
+# Python 3.9 à 3.12. La transcription passe par ElevenLabs Scribe (clé dans ~/.config/elevenlabs/key).
+numpy
+scipy
+torch==2.8.0
+torchaudio==2.8.0
+num2words
