@@ -52,3 +52,13 @@
 | [hyperframes-registry](./hyperframes-registry/SKILL.md) | Apache-2.0 |
 | [style-sampling](./style-sampling/SKILL.md) | Apache-2.0 |
 | [cut](./cut/SKILL.md) | MIT |
+| [remotion-captions](./remotion-captions/SKILL.md) | MIT |
+| [remotion-create](./remotion-create/SKILL.md) | MIT |
+| [remotion-docs](./remotion-docs/SKILL.md) | MIT |
+| [remotion-interactivity](./remotion-interactivity/SKILL.md) | MIT |
+| [remotion-license](./remotion-license/SKILL.md) | MIT |
+| [remotion-multimedia](./remotion-multimedia/SKILL.md) | MIT |
+| [remotion-render](./remotion-render/SKILL.md) | MIT |
+| [remotion-saas](./remotion-saas/SKILL.md) | MIT |
+| [remotion-studio](./remotion-studio/SKILL.md) | MIT |
+| [remotion-upgrade](./remotion-upgrade/SKILL.md) | MIT |
