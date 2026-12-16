@@ -10,3 +10,5 @@
 | [lock-in](./lock-in/SKILL.md) | MIT |
 | [viewer-panel](./viewer-panel/SKILL.md) | MIT |
 | [visual-match](./visual-match/SKILL.md) | MIT |
+| [scenario-ad-variants](../marketing-contenu/scenario-ad-variants/SKILL.md) | MIT |
+| [scenario-caption-studio](./scenario-caption-studio/SKILL.md) | MIT |
