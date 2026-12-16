@@ -120,3 +120,14 @@
 | [scenario-roblox-tooling](./scenario-roblox-tooling/SKILL.md) | MIT |
 | [scenario-roblox-ui](./scenario-roblox-ui/SKILL.md) | MIT |
 | [scenario-roblox-vfx-audio](./scenario-roblox-vfx-audio/SKILL.md) | MIT |
+| [scenario-roblox-architecture](./scenario-roblox-architecture/SKILL.md) | MIT |
+| [scenario-roblox-environment](./scenario-roblox-environment/SKILL.md) | MIT |
+| [scenario-roblox-gameplay](./scenario-roblox-gameplay/SKILL.md) | MIT |
+| [scenario-roblox-performance](./scenario-roblox-performance/SKILL.md) | MIT |
+| [scenario-unreal-animation](./scenario-unreal-animation/SKILL.md) | MIT |
+| [scenario-unreal-cinematics](./scenario-unreal-cinematics/SKILL.md) | MIT |
+| [scenario-unreal-gameplay](./scenario-unreal-gameplay/SKILL.md) | MIT |
+| [scenario-unreal-lighting-rendering](./scenario-unreal-lighting-rendering/SKILL.md) | MIT |
+| [scenario-unreal-materials](./scenario-unreal-materials/SKILL.md) | MIT |
+| [scenario-unreal-performance](./scenario-unreal-performance/SKILL.md) | MIT |
+| [scenario-unreal-vfx](./scenario-unreal-vfx/SKILL.md) | MIT |
