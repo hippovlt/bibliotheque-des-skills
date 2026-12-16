@@ -12,3 +12,12 @@
 | [visual-match](./visual-match/SKILL.md) | MIT |
 | [scenario-ad-variants](../marketing-contenu/scenario-ad-variants/SKILL.md) | MIT |
 | [scenario-caption-studio](./scenario-caption-studio/SKILL.md) | MIT |
+| [scenario-luma-video](./scenario-luma-video/SKILL.md) | MIT |
+| [scenario-runway](./scenario-runway/SKILL.md) | MIT |
+| [scenario-storyboards](./scenario-storyboards/SKILL.md) | MIT |
+| [scenario-veo](./scenario-veo/SKILL.md) | MIT |
+| [scenario-video](./scenario-video/SKILL.md) | MIT |
+| [scenario-video-assembly](./scenario-video-assembly/SKILL.md) | MIT |
+| [scenario-video-editing](./scenario-video-editing/SKILL.md) | MIT |
+| [scenario-vidu](./scenario-vidu/SKILL.md) | MIT |
+| [scenario-wan](./scenario-wan/SKILL.md) | MIT |

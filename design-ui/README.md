@@ -15,3 +15,14 @@
 | [scenario-meshy](../technique/scenario-meshy/SKILL.md) | MIT |
 | [scenario-product-shots](./scenario-product-shots/SKILL.md) | MIT |
 | [scenario-skyboxes](../technique/scenario-skyboxes/SKILL.md) | MIT |
+| [scenario-formats](./scenario-formats/SKILL.md) | MIT |
+| [scenario-gemini-image](./scenario-gemini-image/SKILL.md) | MIT |
+| [scenario-gpt-image](./scenario-gpt-image/SKILL.md) | MIT |
+| [scenario-ideogram](./scenario-ideogram/SKILL.md) | MIT |
+| [scenario-image](./scenario-image/SKILL.md) | MIT |
+| [scenario-image-editing](./scenario-image-editing/SKILL.md) | MIT |
+| [scenario-mai-image](./scenario-mai-image/SKILL.md) | MIT |
+| [scenario-multi-reference](./scenario-multi-reference/SKILL.md) | MIT |
+| [scenario-refine-loop](./scenario-refine-loop/SKILL.md) | MIT |
+| [scenario-reve](./scenario-reve/SKILL.md) | MIT |
+| [scenario-seedream](./scenario-seedream/SKILL.md) | MIT |

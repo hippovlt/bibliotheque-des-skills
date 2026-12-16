@@ -2,4 +2,9 @@
 
 [Retour à la bibliothèque](../README.md)
 
-Aucun dossier publié dans ce domaine pour le moment.
+| Skill dans ce dépôt | Licence |
+| --- | --- |
+| [scenario-ace-step](./scenario-ace-step/SKILL.md) | MIT |
+| [scenario-audio](./scenario-audio/SKILL.md) | MIT |
+| [scenario-minimax-music](./scenario-minimax-music/SKILL.md) | MIT |
+| [scenario-sonilo](./scenario-sonilo/SKILL.md) | MIT |

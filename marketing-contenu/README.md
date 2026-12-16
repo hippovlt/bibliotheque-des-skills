@@ -13,3 +13,4 @@
 | [visual-match](../video/visual-match/SKILL.md) | MIT |
 | [scenario-ad-variants](./scenario-ad-variants/SKILL.md) | MIT |
 | [scenario-brand-kit](../design-ui/scenario-brand-kit/SKILL.md) | MIT |
+| [scenario-thumbnails](./scenario-thumbnails/SKILL.md) | MIT |

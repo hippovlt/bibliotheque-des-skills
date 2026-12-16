@@ -13,3 +13,8 @@
 | [scenario-asset-analysis](../design-ui/scenario-asset-analysis/SKILL.md) | MIT |
 | [scenario-meshy](./scenario-meshy/SKILL.md) | MIT |
 | [scenario-skyboxes](./scenario-skyboxes/SKILL.md) | MIT |
+| [scenario-model-comparison](./scenario-model-comparison/SKILL.md) | MIT |
+| [scenario-quality-gate](./scenario-quality-gate/SKILL.md) | MIT |
+| [scenario-rodin](./scenario-rodin/SKILL.md) | MIT |
+| [scenario-sparc3d](./scenario-sparc3d/SKILL.md) | MIT |
+| [scenario-textures](./scenario-textures/SKILL.md) | MIT |
