@@ -30,3 +30,6 @@
 | [scenario-seedance-storyboard](./scenario-seedance-storyboard/SKILL.md) | MIT |
 | [scenario-video-ads](./scenario-video-ads/SKILL.md) | MIT |
 | [scenario-video-to-motion](./scenario-video-to-motion/SKILL.md) | MIT |
+| [scenario-motion-loops](./scenario-motion-loops/SKILL.md) | MIT |
+| [scenario-seedance-music-video](./scenario-seedance-music-video/SKILL.md) | MIT |
+| [scenario-video-color-grade](./scenario-video-color-grade/SKILL.md) | MIT |

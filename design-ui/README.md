@@ -28,3 +28,5 @@
 | [scenario-seedream](./scenario-seedream/SKILL.md) | MIT |
 | [scenario-consistency](./scenario-consistency/SKILL.md) | MIT |
 | [scenario-gemini-omni](./scenario-gemini-omni/SKILL.md) | MIT |
+| [scenario-inspiration](./scenario-inspiration/SKILL.md) | MIT |
+| [scenario-text-overlay](./scenario-text-overlay/SKILL.md) | MIT |
