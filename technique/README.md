@@ -4,10 +4,10 @@
 
 | Skill dans ce dépôt | Licence |
 | --- | --- |
-| [blender-art-direction-intake](../architecture-metier/blender-art-direction-intake/SKILL.md) | MIT |
-| [blender-procedural-workflow](../architecture-metier/blender-procedural-workflow/SKILL.md) | MIT |
-| [blender-signage-workflow](../architecture-metier/blender-signage-workflow/SKILL.md) | MIT |
-| [blender-simulation-workflow](../architecture-metier/blender-simulation-workflow/SKILL.md) | MIT |
+| [blender-art-direction-intake](../architecture-metier/blender-agent-studio/plugins/blender-agent-studio/skills/blender-art-direction-intake/SKILL.md) | MIT |
+| [blender-procedural-workflow](../architecture-metier/blender-agent-studio/plugins/blender-agent-studio/skills/blender-procedural-workflow/SKILL.md) | MIT |
+| [blender-signage-workflow](../architecture-metier/blender-agent-studio/plugins/blender-agent-studio/skills/blender-signage-workflow/SKILL.md) | MIT |
+| [blender-simulation-workflow](../architecture-metier/blender-agent-studio/plugins/blender-agent-studio/skills/blender-simulation-workflow/SKILL.md) | MIT |
 | [scenario-3d-worlds](./scenario-3d-worlds/SKILL.md) | MIT |
 | [scenario-3d](./scenario-3d/SKILL.md) | MIT |
 | [scenario-asset-analysis](../design-ui/scenario-asset-analysis/SKILL.md) | MIT |

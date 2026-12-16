@@ -4,7 +4,7 @@
 
 | Skill dans ce dépôt | Licence |
 | --- | --- |
-| [blender-signage-workflow](../architecture-metier/blender-signage-workflow/SKILL.md) | MIT |
+| [blender-signage-workflow](../architecture-metier/blender-agent-studio/plugins/blender-agent-studio/skills/blender-signage-workflow/SKILL.md) | MIT |
 | [landing-page-master](../marketing-contenu/landing-page-master/SKILL.md) | MIT |
 | [simple-deck](../documents/simple-deck/SKILL.md) | Apache-2.0 |
 | [scenario-3d-worlds](../technique/scenario-3d-worlds/SKILL.md) | MIT |

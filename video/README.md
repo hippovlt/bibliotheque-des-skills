@@ -4,7 +4,7 @@
 
 | Skill dans ce dépôt | Licence |
 | --- | --- |
-| [blender-simulation-workflow](../architecture-metier/blender-simulation-workflow/SKILL.md) | MIT |
+| [blender-simulation-workflow](../architecture-metier/blender-agent-studio/plugins/blender-agent-studio/skills/blender-simulation-workflow/SKILL.md) | MIT |
 | [four-failures-check](./four-failures-check/SKILL.md) | MIT |
 | [hook-formats](./hook-formats/SKILL.md) | MIT |
 | [lock-in](./lock-in/SKILL.md) | MIT |
