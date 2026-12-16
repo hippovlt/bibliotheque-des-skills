@@ -110,3 +110,13 @@
 | [scenario-godot-vfx](./scenario-godot-vfx/SKILL.md) | MIT |
 | [scenario-godot-expert](./scenario-godot-expert/SKILL.md) | MIT |
 | [scenario-godot-pipeline-automation](./scenario-godot-pipeline-automation/SKILL.md) | MIT |
+| [scenario-roblox-animation](./scenario-roblox-animation/SKILL.md) | MIT |
+| [scenario-roblox-assets](./scenario-roblox-assets/SKILL.md) | MIT |
+| [scenario-roblox-data](./scenario-roblox-data/SKILL.md) | MIT |
+| [scenario-roblox-expert](./scenario-roblox-expert/SKILL.md) | MIT |
+| [scenario-roblox-luau](./scenario-roblox-luau/SKILL.md) | MIT |
+| [scenario-roblox-monetization](./scenario-roblox-monetization/SKILL.md) | MIT |
+| [scenario-roblox-networking](./scenario-roblox-networking/SKILL.md) | MIT |
+| [scenario-roblox-tooling](./scenario-roblox-tooling/SKILL.md) | MIT |
+| [scenario-roblox-ui](./scenario-roblox-ui/SKILL.md) | MIT |
+| [scenario-roblox-vfx-audio](./scenario-roblox-vfx-audio/SKILL.md) | MIT |
