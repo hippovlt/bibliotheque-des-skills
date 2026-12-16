@@ -12,3 +12,10 @@
 | [scenario-3d](../technique/scenario-3d/SKILL.md) | MIT |
 | [scenario-product-shots](../design-ui/scenario-product-shots/SKILL.md) | MIT |
 | [scenario-skyboxes](../technique/scenario-skyboxes/SKILL.md) | MIT |
+| [blender-animation-workflow](./blender-animation-workflow/SKILL.md) | MIT |
+| [blender-asset-validation](./blender-asset-validation/SKILL.md) | MIT |
+| [blender-character-workflow](./blender-character-workflow/SKILL.md) | MIT |
+| [blender-iterative-refinement](./blender-iterative-refinement/SKILL.md) | MIT |
+| [blender-mcp-integration](./blender-mcp-integration/SKILL.md) | MIT |
+| [blender-modeling-workflow](./blender-modeling-workflow/SKILL.md) | MIT |
+| [blender-rendering-workflow](./blender-rendering-workflow/SKILL.md) | MIT |
