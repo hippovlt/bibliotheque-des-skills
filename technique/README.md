@@ -108,3 +108,5 @@
 | [scenario-godot-shaders](./scenario-godot-shaders/SKILL.md) | MIT |
 | [scenario-godot-ui](./scenario-godot-ui/SKILL.md) | MIT |
 | [scenario-godot-vfx](./scenario-godot-vfx/SKILL.md) | MIT |
+| [scenario-godot-expert](./scenario-godot-expert/SKILL.md) | MIT |
+| [scenario-godot-pipeline-automation](./scenario-godot-pipeline-automation/SKILL.md) | MIT |
