@@ -42,3 +42,5 @@
 | [studio-setup](./studio-setup/SKILL.md) | MIT |
 | [vox](./vox/SKILL.md) | MIT |
 | [slideshow](./slideshow/SKILL.md) | Apache-2.0 |
+| [scenario-fan-cam](./scenario-fan-cam/SKILL.md) | MIT |
+| [scenario-grok-imagine-video](./scenario-grok-imagine-video/SKILL.md) | MIT |

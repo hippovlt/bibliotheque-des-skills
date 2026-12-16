@@ -81,3 +81,7 @@
 | [scenario-zbrush-character-creature](./scenario-zbrush-character-creature/SKILL.md) | MIT |
 | [scenario-zbrush-hard-surface](./scenario-zbrush-hard-surface/SKILL.md) | MIT |
 | [scenario-zbrush-pose-print](./scenario-zbrush-pose-print/SKILL.md) | MIT |
+| [scenario-maya-groom](./scenario-maya-groom/SKILL.md) | MIT |
+| [scenario-maya-lighting-rendering](./scenario-maya-lighting-rendering/SKILL.md) | MIT |
+| [scenario-workflow-authoring](./scenario-workflow-authoring/SKILL.md) | MIT |
+| [scenario-zbrush-retopology-export](./scenario-zbrush-retopology-export/SKILL.md) | MIT |

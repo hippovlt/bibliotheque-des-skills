@@ -15,3 +15,4 @@
 | [scenario-brand-kit](../design-ui/scenario-brand-kit/SKILL.md) | MIT |
 | [scenario-thumbnails](./scenario-thumbnails/SKILL.md) | MIT |
 | [scenario-game-ua-ads](./scenario-game-ua-ads/SKILL.md) | MIT |
+| [scenario-ugc](./scenario-ugc/SKILL.md) | MIT |

@@ -31,3 +31,8 @@
 | [scenario-inspiration](./scenario-inspiration/SKILL.md) | MIT |
 | [scenario-text-overlay](./scenario-text-overlay/SKILL.md) | MIT |
 | [scenario-comic-creator](./scenario-comic-creator/SKILL.md) | MIT |
+| [scenario-chatgpt-pet-create](./scenario-chatgpt-pet-create/SKILL.md) | MIT |
+| [scenario-chatgpt-pet-update](./scenario-chatgpt-pet-update/SKILL.md) | MIT |
+| [scenario-grok-imagine-image](./scenario-grok-imagine-image/SKILL.md) | MIT |
+| [scenario-identity-library](./scenario-identity-library/SKILL.md) | MIT |
+| [scenario-model-training](./scenario-model-training/SKILL.md) | MIT |
