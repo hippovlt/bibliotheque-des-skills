@@ -70,3 +70,14 @@
 | [scenario-maya-modeling](./scenario-maya-modeling/SKILL.md) | MIT |
 | [scenario-zbrush-paint-render](./scenario-zbrush-paint-render/SKILL.md) | MIT |
 | [scenario-zbrush-sculpting](./scenario-zbrush-sculpting/SKILL.md) | MIT |
+| [scenario-blender-blockout](./scenario-blender-blockout/SKILL.md) | MIT |
+| [scenario-blender-retopology](./scenario-blender-retopology/SKILL.md) | MIT |
+| [scenario-blender-rigging](./scenario-blender-rigging/SKILL.md) | MIT |
+| [scenario-maya-deformation](./scenario-maya-deformation/SKILL.md) | MIT |
+| [scenario-maya-pipeline-scripting](./scenario-maya-pipeline-scripting/SKILL.md) | MIT |
+| [scenario-maya-retopology-uv](./scenario-maya-retopology-uv/SKILL.md) | MIT |
+| [scenario-maya-rigging](./scenario-maya-rigging/SKILL.md) | MIT |
+| [scenario-zbrush-automation](./scenario-zbrush-automation/SKILL.md) | MIT |
+| [scenario-zbrush-character-creature](./scenario-zbrush-character-creature/SKILL.md) | MIT |
+| [scenario-zbrush-hard-surface](./scenario-zbrush-hard-surface/SKILL.md) | MIT |
+| [scenario-zbrush-pose-print](./scenario-zbrush-pose-print/SKILL.md) | MIT |

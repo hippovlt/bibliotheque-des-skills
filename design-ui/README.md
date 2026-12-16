@@ -30,3 +30,4 @@
 | [scenario-gemini-omni](./scenario-gemini-omni/SKILL.md) | MIT |
 | [scenario-inspiration](./scenario-inspiration/SKILL.md) | MIT |
 | [scenario-text-overlay](./scenario-text-overlay/SKILL.md) | MIT |
+| [scenario-comic-creator](./scenario-comic-creator/SKILL.md) | MIT |
