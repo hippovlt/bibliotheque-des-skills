@@ -79,3 +79,5 @@
 | [scenario-kinetic-music-video](./scenario-kinetic-music-video/SKILL.md) | MIT |
 | [lemo-opuscar](./lemo-opuscar/SKILL.md) | CC BY-NC 4.0 / MIT |
 | [qualitycut](./qualitycut/SKILL.md) | Non indiquée par la source |
+| [motion-graphics](./motion-graphics/SKILL.md) | Apache-2.0 (version historique) |
+| [media-use](./media-use/SKILL.md) | Apache-2.0 (documentation seule) |

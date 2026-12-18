@@ -2,7 +2,7 @@
 
 Des skills pour assistants IA, classés par usage. Ouvrir le `SKILL.md` depuis une catégorie, ou télécharger le dépôt pour récupérer les dossiers et leurs ressources. Les entrées ci-dessous pointent vers des fichiers **dans ce dépôt**.
 
-**483 fichiers `SKILL.md` disponibles**, sous leurs licences d’origine. Un skill peut apparaître dans plusieurs domaines ou kits. L’archive the.invest.room compte 133 noms différents pour 203 fichiers de commandes répartis dans les kits.
+**485 fichiers `SKILL.md` disponibles**, avec les licences ou mentions d’origine. Ce total compte aussi les imports partiels, signalés dans leurs catégories. Un skill peut apparaître dans plusieurs domaines ou kits. L’archive the.invest.room compte 133 noms différents pour 203 fichiers de commandes répartis dans les kits.
 
 - [Architecture](./architecture-metier/README.md)
 - [Design et interfaces](./design-ui/README.md)
